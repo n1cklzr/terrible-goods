@@ -28,11 +28,11 @@ h1, h2, p, ol { margin: 0; padding: 0; font-weight: normal; }
 ol { list-style: none; }
 b, strong { font-family: var(--sign); font-weight: normal; }
 h1, h2 { font-family: var(--sign); line-height: 1.05; text-wrap: balance; }
-h1:focus, h2:focus, .roll:focus { outline: none; }
 svg { display: block; width: 100%; height: 100%; }
 button, input { font: inherit; color: inherit; margin: 0; }
 button { touch-action: manipulation; cursor: pointer; }
 :focus-visible { outline: 4px solid var(--ink); outline-offset: 3px; box-shadow: 0 0 0 3px var(--cream); }
+h1:focus-visible, h2:focus-visible, .roll:focus-visible { outline: none; box-shadow: none; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 #scene { position: fixed; inset: 0; }
@@ -77,13 +77,13 @@ button { touch-action: manipulation; cursor: pointer; }
 .chains { position: absolute; left: 12%; right: 12%; bottom: 100%; height: 340px; }
 
 /* 1. Title */
-.s-title .stage { justify-content: flex-end; padding-bottom: 0; gap: 0; }
+.s-title:not(.helping) .stage { justify-content: flex-end; padding-bottom: 0; gap: 0; }
 .sign { flex: 1; min-height: 0; width: min(100%, 460px); display: flex; align-items: center; }
 .sign-art { width: 100%; height: 100%; }
 .lineup { display: flex; justify-content: center; align-items: flex-end; width: min(100%, 440px); margin-bottom: -5px; z-index: 1; position: relative; }
 .lineup .art { flex: 0 1 104px; aspect-ratio: 1; margin: 0 -2px; }
-.loose { transform-box: fill-box; transform-origin: 18% 6%; animation: swing 3.4s ease-in-out infinite; }
-@keyframes swing { 0%, 100% { transform: rotate(7deg); } 50% { transform: rotate(31deg); } }
+.loose { transform: rotate(17deg); transform-origin: 11px -66px; animation: swing 3.4s ease-in-out infinite; }
+@keyframes swing { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(30deg); } }
 .help { padding: 28px 16px 18px; }
 .help h1 { font-size: 30px; margin-bottom: 12px; }
 .help li { display: flex; gap: 12px; align-items: center; padding: 8px 0; }
@@ -153,9 +153,8 @@ input:disabled { background: var(--sand); opacity: 1; }
 .price b { font-size: 34px; line-height: 1; margin: -4px 12px 0 0; }
 .shelf { flex: 1; min-height: 0; display: grid; grid-template: repeat(4, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); width: 100%; max-width: 620px; margin: 0 auto; background: var(--cream); }
 .cell { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding: 3px 0 0; background: none; border: 0; touch-action: none; }
-.cell:nth-child(3n + 2) { box-shadow: inset 3px 0 0 var(--sand), inset -3px 0 0 var(--sand); }
+.cell { box-shadow: inset 3px 0 0 var(--sand); }
 .cell .art { flex: 1; min-height: 0; width: 100%; max-height: 150px; margin-bottom: -3px; transform-origin: 50% 100%; position: relative; z-index: 1; }
-.plate { }
 .cell .plate { position: relative; flex: none; width: 100%; height: 37px; aspect-ratio: auto; border-radius: 0; display: grid; place-items: center; background: var(--mustard); color: var(--ink); border: 0; border-block: 4px solid var(--ink); overflow: hidden; }
 .cell .name { position: relative; font: 15px/.98 var(--sign); padding: 0 4px 2px; overflow-wrap: anywhere; text-wrap: balance; }
 .cell .name.long { font-size: 13px; }
@@ -178,7 +177,7 @@ input:disabled { background: var(--sand); opacity: 1; }
 .cover.away .hang { max-width: 340px; } .cover.away p { font-size: 18px; margin-top: 8px; }
 
 /* 7. Receipt */
-.s-receipt .stage { padding-bottom: 0; }
+.s-receipt .stage { padding-bottom: 0; gap: 0; }
 .gate { display: flex; flex-direction: column; align-items: center; gap: 18px; margin: auto; }
 .gate .strip { font-size: 20px; }
 .s-receipt.printing .stage { padding-top: 0; }
@@ -188,19 +187,17 @@ input:disabled { background: var(--sand); opacity: 1; }
 .torn { display: block; height: 12px; margin-bottom: -1px; width: 100%; }
 .torn.under { transform: scaleY(-1); margin: -1px 0 0; }
 .slip { background: var(--paper); border-inline: 4px solid var(--ink); padding: 10px 16px 16px; font: 600 15px/1.4 var(--mono); }
-.printer { position: absolute; left: 50%; bottom: 100%; width: min(100%, 420px); height: 46px; margin: 0 0 -4px; transform: translateX(-50%); display: none; }
-.s-receipt .counter { padding-top: 32px; }
+.printer { display: none; width: min(100% + 24px, 400px); height: 46px; margin: -14px -12px -4px; position: relative; z-index: 1; }
 .s-receipt.printing .printer { display: block; }
-.s-receipt.printing .stage { margin-bottom: 30px; }
 .logo { font: 33px/1.1 var(--sign); text-align: center; padding-top: 6px; }
 .mid { text-align: center; overflow-wrap: anywhere; }
 .slip hr { border: 0; margin: 12px 0; }
 .cut, .slip hr { border-top: 3px dashed var(--ink); }
 .slip .cut { margin-top: 12px; padding-top: 10px; }
-.goods { display: grid; grid-template-columns: 82px 92px 1fr; align-items: center; gap: 4px; }
-.goods small { font-size: 15px; align-self: center; }
-.goods .art { width: 92px; height: 92px; }
-.goods b { font-size: 21px; line-height: 1.02; overflow-wrap: anywhere; }
+.goods { display: flex; align-items: center; gap: 16px; }
+.goods .art { width: 96px; height: 96px; }
+.goods p { flex: 1; } .goods small { display: block; font-size: 15px; }
+.goods b { font-size: 26px; line-height: 1.02; overflow-wrap: anywhere; }
 .quip { font: 19px/1.25 var(--text); text-align: center; padding: 6px 2px; text-wrap: balance; }
 .row { display: flex; align-items: flex-end; gap: 6px; }
 .row span { overflow-wrap: anywhere; } .row i { flex: 1; min-width: 12px; border-bottom: 3px dotted var(--ink); margin-bottom: 6px; opacity: .6; }
@@ -234,6 +231,37 @@ input:disabled { background: var(--sand); opacity: 1; }
 .picture img { max-width: 100%; max-height: 100%; object-fit: contain; min-height: 0; -webkit-touch-callout: default; -webkit-user-select: auto; user-select: auto; }
 .plain-slip { display: block; padding: 0; margin: 8px; } .plain-slip .slip { width: 372px; transform-origin: 0 0; border-block: 4px solid var(--ink); position: relative; }
 .frame-foot { flex: none; background: var(--deep); border-top: 4px solid var(--ink); color: var(--cream); padding: 10px 16px calc(14px + env(safe-area-inset-bottom)); text-align: center; font-size: 16px; } .frame-foot .pair { max-width: 400px; margin: 8px auto 0; }
+
+/* Small phones */
+@media (max-height: 720px) {
+  .s-morning .stage { gap: 11px; padding-block: 0 8px; justify-content: space-evenly; }
+  .s-morning .hang { padding: 7px 22px 9px; border-top: 0; margin-top: -2px; } .s-morning .hang h1 { font-size: 36px; } .s-morning .hang p { font-size: 15px; }
+  .s-morning .counter-in { gap: 9px; }
+  .rule { padding: 15px 14px 9px; } .rule .tape { height: 24px; top: -14px; } .rule h2 { font-size: 15px; } .rule-text { font-size: 28px; margin: 2px 0 7px; } .always { font-size: 15px; padding-top: 6px; }
+  .tag { padding: 4px 12px 7px; } .tag b { font-size: 27px; }
+  .badge small { padding: 2px 0 4px; } .badge b { font-size: 27px; padding: 5px 10px 9px; }
+}
+/* Phones on their side: the counter moves to the right */
+@media (orientation: landscape) and (max-height: 520px) {
+  .screen { flex-direction: row; }
+  .counter { width: 290px; border-top: 0; border-left: 4px solid var(--ink); padding: 14px 14px 14px 32px; display: flex; flex-direction: column; justify-content: center; overflow-y: auto; }
+  .counter::before { inset: 0 auto 0 0; width: 18px; height: auto; border-bottom: 0; border-right: 4px solid var(--ink); }
+  .counter-in { width: 100%; }
+  .stage { padding-inline: 12px; overflow-y: auto; } .stage > :first-child { margin-top: auto; } .stage > :last-child { margin-bottom: auto; }
+  .s-title .stage { overflow: hidden; }
+  .lineup .art { flex-basis: 76px; }
+  .s-receipt .stage, .s-countdown .stage { overflow: hidden; }
+  .s-receipt .printer { margin-bottom: 0; }
+  .s-countdown .stage { gap: 12px; } .s-countdown .shout { font-size: 30px; } .plate { width: 130px; } .number { font-size: 84px; }
+  .s-peek .stage { gap: 7px; } .s-peek .shout { font-size: 24px; padding: 4px 14px 7px; } .list { height: 180px; } .list.folded h2 { font-size: 22px; margin-bottom: 2px; } .list.folded p { font-size: 16px; margin-top: 3px; } .list li .art { height: 54px; }
+  .s-shop { display: grid; grid-template: minmax(0, 1fr) auto / 150px minmax(0, 1fr); }
+  .dials { flex-direction: column; justify-content: space-evenly; height: auto; border-bottom: 0; border-right: 4px solid var(--ink); padding: 6px; grid-area: 1 / 1; }
+  .now { flex: none; }
+  .shelf { max-width: none; grid-area: 1 / 2 / 3 / 3; grid-template: repeat(3, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr)); }
+  .counter.slim { grid-area: 2 / 1; padding: 0 2px 0 10px; border-left: 0; border-right: 4px solid var(--ink); flex-direction: row; } .hint { font-size: 14px; }
+  .cover { inset: 0 0 0 150px; margin: 0; max-width: none; border-top: 0; }
+  .cover.thanks { flex-direction: row; } .bubble { font-size: 44px; } .bag { width: 150px; } .cover.away { gap: 18px; }
+}
 
 /* Arrivals */
 .screen .hang, .screen .paper, .screen .shout { animation: settle .34s ease-out; }
@@ -902,15 +930,475 @@ const Store = {
   }
 };
 
-/* @browser sections below need a page */
+/* @browser  Everything from here on needs a page. */
+/* ==========================================================================
+   6. ART  All drawn by hand in a 100 by 100 box: thick ink, flat colour,
+   slightly wrong proportions, and two tired eyes each.
+   ========================================================================== */
 const Art = (() => {
-  const INK='#241D1B', CREAM='#F6E8C8', MUSTARD='#E2A72E', TEAL='#7FA9A0', TOMATO='#D94B2E';
-  const cols=[MUSTARD,TEAL,TOMATO,CREAM];
-  const ids=Object.keys(ITEMS);
-  const item=id=>`<svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="40" fill="${cols[ids.indexOf(id)%4]}" stroke="${INK}" stroke-width="5"/></svg>`;
-  const scene=()=>`<svg viewBox="0 0 10 10"><rect width="10" height="10" fill="${TEAL}"/></svg>`;
-  const x=(d)=>`<svg viewBox="0 0 48 48" aria-hidden="true"><path d="${d}" fill="none" stroke="${INK}" stroke-width="6"/></svg>`;
-  return {INK,CREAM,MUSTARD,TEAL,TOMATO,item,scene,icons:{up:x('M10 30L24 14L38 30'),down:x('M10 18L24 34L38 18'),remove:x('M12 12L36 36M36 12L12 36'),on:x('M10 20h8l10-8v24l-10-8h-8z'),off:x('M10 20h8l10-8v24l-10-8h-8zM6 6L42 42'),star:x('M24 6L40 42L6 18H42L8 42Z'),next:x('M8 24H40'),starOff:x('M24 6L40 42L6 18H42L8 42Z')},bagBack:'',bagFront:item('mop'),sign:()=>'<b>TERRIBLE GOODS</b>',chains:'',tape:scene(),clock:item('mop'),PAPER:'#FBF2DC',tornTop:scene(),printer:scene(),nothing:item('wig'),bars:()=>scene(),barWidths:()=>[[0,.1]]};
+  const INK = '#241D1B', PAPER = '#FBF2DC', CREAM = '#F6E8C8', SAND = '#E6D2A4';
+  const MUSTARD = '#E2A72E', STRAW = '#F0C969', BROWN = '#A86F22', BARK = '#74491F';
+  const TEAL = '#7FA9A0', DEEP = '#3F6E69', MIST = '#B5CDC2';
+  const TOMATO = '#D5452A', BRICK = '#9E2F1D', BLUSH = '#EC9C82', SOOT = '#4A403B';
+
+  // --- pens ----------------------------------------------------------------
+  const p = (d, fill = 'none', more = '') => `<path d="${d}" fill="${fill}" ${more}/>`;      // outlined shape
+  const n = (d, fill) => `<path d="${d}" fill="${fill}" stroke="none"/>`;                    // flat patch
+  const l = (d, w = 3, colour) => `<path d="${d}" stroke-width="${w}"${colour ? ` stroke="${colour}"` : ''}/>`; // line
+  const c = (x, y, r, fill = 'none', more = '') => `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" ${more}/>`;
+  const e = (x, y, rx, ry, fill = 'none', more = '') => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${fill}" ${more}/>`;
+  const g = (turn, ...kids) => `<g transform="${turn}">${kids.join('')}</g>`;
+  const dots = (list, r, fill) => list.map(([x, y, s = 1]) => `<circle cx="${x}" cy="${y}" r="${r * s}" fill="${fill}" stroke="none"/>`).join('');
+  const thin = 'stroke-width="3"';
+  const f1 = v => Math.round(v * 10) / 10;
+
+  // --- faces ---------------------------------------------------------------
+  // gap: half the distance between the eyes. L and R: how far each lid has given up, 0 to 1.
+  const BROWS = {
+    sad: (x, y, r) => `M${x - r - 1} ${y - r - 2}l${r + 3} -4`,
+    cross: (x, y, r) => `M${x - r - 1} ${y - r - 6}l${r + 4} 4`,
+    flat: (x, y, r) => `M${x - r} ${y - r - 4}h${2 * r}`,
+    high: (x, y, r) => `M${x - r} ${y - r - 5}q${r} -5 ${2 * r} 0`
+  };
+  const MOUTHS = {
+    flat: w => l(`M${-w / 2} 0H${w / 2}`),
+    frown: w => l(`M${-w / 2} 2Q0 -4 ${w / 2} 2`),
+    glum: w => l(`M${-w / 2} 4Q0 -7 ${w / 2} 4`),
+    wave: w => l(`M${-w / 2} 0q${w / 8} -4 ${w / 4} 0t${w / 4} 0t${w / 4} 0t${w / 4} 0`),
+    oh: w => e(0, 1, w / 4, w / 3.2, INK, 'stroke="none"'),
+    slant: w => l(`M${-w / 2} 2L${w / 2} -2`),
+    smirk: w => l(`M${-w / 2} 0Q${w / 6} 3 ${w / 2} -3`),
+    grit: w => p(`M${-w / 2} -2.5h${w}v5.5h${-w}z`, PAPER, 'stroke-width="2.4"') + l(`M${-w / 6} -2v5M${w / 6} -2v5`, 1.8),
+    wail: w => p(`M${-w / 2} 4Q0 -8 ${w / 2} 4Z`, INK, 'stroke-width="2"'),
+    zig: w => l(`M${-w / 2} 1l${w / 4} -3l${w / 4} 3l${w / 4} -3l${w / 4} 3`, 2.6),
+    smile: w => l(`M${-w / 2} -1Q0 4 ${w / 2} -1`),
+    droop: w => l(`M${-w / 2} -1H${w / 8}Q${w / 2} -1 ${w / 2} 4`),
+    lick: w => p(`M0 0h${w / 3}v3a${w / 6} ${w / 6} 0 0 1 ${-w / 3} 0z`, TOMATO, 'stroke-width="2"') + l(`M${-w / 2} 0H${w / 2}`),
+    dot: () => c(0, 0, 1.8, INK, 'stroke="none"')
+  };
+  function eye(x, y, r, lid, px, py, colour) {
+    const cut = -r + 2 * r * lid, half = f1(Math.sqrt(Math.max(0, r * r - cut * cut)));
+    return c(x, y, r, PAPER, 'stroke="none"') +
+      c(f1(x + px * r * 0.4), f1(y + Math.max(py * r * 0.4, cut + r * 0.35)), f1(r * 0.44), INK, 'stroke="none"') +
+      (lid > 0 ? `<path d="M${f1(x - half)} ${f1(y + cut)}A${r} ${r} 0 ${lid > 0.5 ? 1 : 0} 1 ${f1(x + half)} ${f1(y + cut)}Z" fill="${colour}" stroke-width="2.2"/>` : '') +
+      c(x, y, r, 'none', 'stroke-width="2.4"') +
+      l(`M${f1(x - r * 0.75)} ${f1(y + r + 2.6)}q${f1(r * 0.75)} 2.4 ${f1(r * 1.5)} 0`, 1.7);
+  }
+  const FACES = {};
+  let drawing = '';
+  function face(x, y, o = {}) {
+    const { gap = 8.5, r = 6, L = 0.45, R = 0.45, px = 0, py = 0.5, lid = SAND, brow, mouth = 'flat', w = 11, mx = 0, my = 14, tilt = 0 } = o;
+    FACES[drawing] = [L, R, px, py, brow, mouth, tilt].join();
+    const b = BROWS[brow];
+    return g(`translate(${x} ${y}) rotate(${tilt})`,
+      eye(-gap, 0, r, L, px, py, lid), eye(gap, 0, r, R, px, py, lid),
+      b ? l(b(-gap, 0, r), 2.6) + g('scale(-1 1)', l(b(-gap, 0, r), 2.6)) : brow === 'one' ? l(BROWS.flat(-gap, 1, r), 2.6) + l(BROWS.high(gap, -1, r), 2.6) : '',
+      g(`translate(${mx} ${my})`, MOUTHS[mouth](w)));
+  }
+
+  // --- the stock -----------------------------------------------------------
+  const DRAW = {
+    // Spiky
+    cactus: () =>
+      p('M39 56H30a13 13 0 0 1-13-13V33a6 6 0 0 1 12 0v9q0 3 3 3h7', TEAL) + p('M61 46h7q3 0 3-3V25a6 6 0 0 1 12 0v19a14 14 0 0 1-14 14h-8', TEAL) +
+      p('M35 72V24a15 15 0 0 1 30 0V72Z', TEAL) + n('M57 14q5 4 5 11V69h-5z', DEEP) +
+      l('M40 58v6M50 62v6M22 31v5M78 24v5M77 41v5M50 12v5M42 15v4', 2.6) +
+      p('M44 10q-6-6 0-7q3-5 6 0q6-4 7 1q4 5-3 6z', TOMATO, thin) + p('M32 76H69l-5 20H37Z', TOMATO) + p('M28 69H73v9H28Z', TOMATO) +
+      face(50, 33, { L: 0.5, R: 0.35, lid: DEEP, mouth: 'frown', gap: 7.5, r: 5.6, w: 9, my: 13 }),
+    pickle: () => g('rotate(14 50 50)',
+      p('M34 14Q46 1 60 10Q70 20 70 48Q71 80 58 92Q46 100 36 89Q25 74 27 46Q27 24 34 14Z', DEEP) + n('M57 13q9 8 9 36q0 30-10 41q-3 3-6 3q13-16 12-44q0-22-5-36z', TEAL) +
+      p('M46 7q-3-5 2-7', 'none', 'stroke-width="5"') +
+      [[38, 21], [55, 20], [34, 70], [47, 78], [60, 68], [45, 88], [62, 52], [32, 56]].map(([x, y]) => p(`M${x - 3.5} ${y + 1}a3.6 3.6 0 0 1 7 0`, MIST, 'stroke-width="2.6"')).join('') +
+      face(48, 40, { L: 0.62, R: 0.62, lid: TEAL, mouth: 'flat', w: 10, gap: 8 })),
+    hedgehog: () =>
+      p('M34 88l-3 7h11l1-7M68 88l1 7h11l-4-8', BLUSH) +
+      p('M24 50L16 39l14 1L26 24l14 7L42 13l12 12L63 9l6 16L84 16l-1 17l14-3l-7 15l9 4l-9 10l7 8l-11 5l3 11l-14-1Q60 94 34 89Z', BROWN) +
+      l('M47 33l4 8M62 27l2 9M77 36l-3 8M58 46l4 7M74 52l-2 8M84 62l-5 5M66 68l2 8', 3) +
+      p('M36 45Q27 52 20 63L7 70q-4 6 3 9q12 11 30 11q17-2 16-22Q54 46 36 45Z', CREAM) + c(8, 72, 5, INK) +
+      p('M44 47q9-8 13 1q2 9-7 9', BLUSH, thin) +
+      face(31, 64, { gap: 7.5, r: 5.4, L: 0.3, R: 0.5, px: -0.6, mouth: 'droop', mx: -4, my: 13, w: 9, lid: SAND, brow: 'sad' }),
+    pinecone: () =>
+      p('M47 12q-2-8 4-11l5 3q-3 3-2 9', BROWN, thin) +
+      p('M50 9q13 2 17 13l9 2q2 8-2 12l9 5q3 9-3 14l6 7q0 9-7 12l2 9q-6 8-14 7l-5 6H37l-4-6q-9 1-13-7l2-9q-7-4-7-12l6-7q-6-5-3-14l9-5q-4-4-2-12l9-2Q38 11 50 9Z', BROWN) +
+      [[50, 24], [37, 33], [63, 33], [50, 76], [33, 72], [67, 72], [24, 57], [76, 57], [42, 90], [58, 90]].map(([x, y]) => p(`M${x - 10} ${y - 6}Q${x - 8} ${y + 7} ${x} ${y + 7}Q${x + 8} ${y + 7} ${x + 10} ${y - 6}`, y % 2 ? MUSTARD : STRAW, thin)).join('') +
+      p('M30 42q20-9 40 0q5 24-20 25q-25-1-20-25z', STRAW, thin) +
+      face(50, 48, { L: 0.55, R: 0.4, lid: BROWN, px: 0.5, mouth: 'zig', w: 12, my: 12 }),
+
+    // Round
+    bowlingball: () =>
+      c(50, 52, 42, DEEP) + n('M78 24a41 41 0 0 1-45 66a44 44 0 0 0 45-66z', '#2C5551') + p('M22 40q3-10 12-15', 'none', `stroke="${MIST}" stroke-width="5"`) +
+      e(47, 21, 4.6, 5.4, INK) + e(61, 20, 4.6, 5.4, INK) + e(57, 34, 5, 5.8, INK) +
+      face(48, 56, { L: 0.5, R: 0.5, lid: TEAL, mouth: 'oh', w: 12, my: 17, gap: 10, r: 6.5 }),
+    coconut: () =>
+      p('M8 47Q8 92 50 94Q92 92 92 47Z', BARK) + e(50, 46, 42, 17, PAPER) + e(50, 47, 31, 10.5, MIST, thin) + l('M36 47q7 4 15 1', 2.6, PAPER) +
+      l('M15 63l8 3M17 73l7 1M77 84l5-5M84 62l-7 4M30 88l3-5M68 90l-2-5M82 73l-6 1', 2.6, MUSTARD) +
+      p('M52 36L68 6l9-3', 'none', 'stroke-width="10"') + p('M52 36L68 6l9-3', 'none', `stroke="${TOMATO}" stroke-width="4"`) +
+      face(50, 72, { L: 0.35, R: 0.6, lid: BROWN, mouth: 'wave', w: 13, my: 13, gap: 9 }),
+    globe: () =>
+      p('M30 94q20-9 40 0z', MUSTARD) + l('M50 82v8', 7) + p('M70 8A42 42 0 1 1 20 74', 'none', 'stroke-width="9"') + p('M70 8A42 42 0 1 1 20 74', 'none', `stroke="${MUSTARD}" stroke-width="3.5"`) +
+      c(46, 44, 34, TEAL) +
+      n('M30 17q10-5 17 0q-2 7 5 9q-3 7-12 5q-8 8-16 3q-3-8 6-17z', MUSTARD) + n('M60 20q13 6 17 21q-7 3-11-4q-9-5-6-17z', MUSTARD) + n('M19 55q9-4 13 4q9 3 5 12q-4 4-7 3q-10-7-11-19z', MUSTARD) + n('M58 62q8-5 16 0q-5 9-14 14q-6-6-2-14z', MUSTARD) +
+      c(46, 44, 34) + l('M66 15l5-8M23 69l-5 6', 5) +
+      face(46, 45, { L: 0.45, R: 0.2, lid: MIST, px: -0.4, mouth: 'slant', w: 11, gap: 9.5, brow: 'one' }),
+    cannonball: () =>
+      c(25, 74, 20, SOOT) + c(75, 74, 20, SOOT) + c(50, 42, 31, SOOT) + p('M29 36q4-12 14-15', 'none', `stroke="${SAND}" stroke-width="5"`) +
+      p('M4 94H96', 'none', 'stroke-width="6"') + l('M12 72q2-6 6-8M62 72q2-6 6-8', 3.4, SAND) + l('M66 60q5-2 8-7', 3, INK) + dots([[40, 22], [70, 40], [57, 66]], 2.4, INK) +
+      face(50, 42, { L: 0.25, R: 0.25, lid: SAND, brow: 'cross', mouth: 'grit', w: 15, my: 15, gap: 9.5, r: 6.4, py: 0 }),
+
+    // Long
+    baguette: () => g('rotate(-42 50 50)',
+      p('M-6 50Q-7 34 12 33H88Q107 34 106 50Q106 67 88 68H12Q-6 67-6 50Z', MUSTARD) + n('M-3 56Q10 62 88 61Q101 61 104 52Q103 65 88 65H12Q-3 65-3 56Z', BROWN) +
+      [4, 20, 73, 88].map(x => p(`M${x} 51q5-12 12-15q3 7-5 16z`, CREAM, thin)).join('') +
+      g('translate(53 47) rotate(42)', face(0, 0, { L: 0.7, R: 0.55, lid: STRAW, mouth: 'flat', w: 8, my: 12, gap: 7.5, r: 5.4 }))),
+    umbrella: () => g('rotate(38 50 50)',
+      l('M50 78V99', 9) + l('M50 78V99', 2.6, SAND) + p('M50 98q0 10-10 9q-8-1-8-9', 'none', 'stroke-width="10"') + p('M50 98q0 10-10 9q-8-1-8-9', 'none', `stroke="${BROWN}" stroke-width="4"`) +
+      l('M50-14V4', 6) + p('M50-6Q56 18 66 70Q61 79 56 73Q50 82 44 73Q39 79 34 70Q44 18 50-6Z', TOMATO) + n('M52 2q7 24 11 67l-6 3z', BRICK) + l('M47 14Q42 46 44 71M53 14Q58 46 56 71', 2.8) +
+      p('M36 57q14 6 28 0l1 8q-15 6-30 0z', MUSTARD, thin) + c(50, 64, 2.4, INK, 'stroke="none"') +
+      g('translate(50 37) rotate(-38)', face(0, 0, { L: 0.4, R: 0.65, lid: BLUSH, mouth: 'frown', w: 8, my: 11.5, gap: 6.6, r: 5.2, px: 0.6 }))),
+    rollingpin: () => g('rotate(-38 50 50)',
+      p('M-8 43H8V57H-8Q-14 50-8 43ZM92 43h16q6 7 0 14H92Z', TOMATO) + p('M8 32H92Q96 50 92 68H8Q4 50 8 32Z', STRAW) + n('M8 58H93Q92 64 91 66H9Q8 64 7 58Z', MUSTARD) + l('M18 39h14M68 38h10M14 50h8M74 52h12M30 62h8', 2.4, BROWN) +
+      g('translate(50 46) rotate(38)', face(0, 0, { L: 0.3, R: 0.3, lid: SAND, brow: 'flat', mouth: 'glum', w: 12, my: 14, gap: 8.5, py: 0.9 }))),
+    baseballbat: () => g('rotate(40 50 50)',
+      p('M50-15Q65-14 65 8Q65 34 58 62L56 98H44L42 62Q35 34 35 8Q35-14 50-15Z', MUSTARD) + n('M54-12q8 4 8 20q0 24-7 52l-2 36h-3Z', BROWN) +
+      p('M43 74h15l-1 25H43Z', CREAM, thin) + l('M43 82l14-5M43 90l14-5M43 98l14-5', 2.6) + p('M39 98q11-4 22 0q3 9-3 10H42q-6-1-3-10z', TOMATO) +
+      g('translate(50 15) rotate(-40)', face(0, 0, { L: 0.5, R: 0.5, lid: STRAW, mouth: 'smirk', w: 10, my: 13, gap: 8, px: -0.7 }))),
+
+    // Wobbly
+    jelly: () =>
+      e(50, 88, 46, 9, CREAM) + p('M14 84q-1-9 7-10l6-30q1-13 11-12q-1-12 12-13q13 0 12 13q11-1 13 12l5 30q8 2 8 11q-37 9-74-1z', TOMATO) +
+      n('M63 24q0 4-1 8q10 0 11 12l5 31q5 1 6 7l-9 2q-2-24-8-38q-3-11-4-22z', BRICK) + l('M39 34q-5 20-5 38M61 33q6 18 6 38M50 72v6', 2.8) + l('M29 51q1-8 5-10', 4.6, BLUSH) +
+      e(50, 16, 6, 6, MUSTARD, thin) + l('M52 10q1-7 7-8', 2.8) +
+      face(50, 50, { L: 0.15, R: 0.35, lid: BLUSH, brow: 'sad', mouth: 'wave', w: 16, my: 15, gap: 9.5, py: 0 }),
+    jellyfish: () =>
+      l('M25 52q-9 12 0 21t-3 23M75 52q9 12 0 21t4 22', 9) + l('M25 52q-9 12 0 21t-3 23M75 52q9 12 0 21t4 22', 4, MIST) +
+      p('M36 54q-6 12 2 20t-1 22q8-2 8-12q2-8-2-15q-2-8 3-15zM54 54q6 11 0 19t2 23q9-4 8-15q-3-8 1-14q2-7 0-13z', TEAL, thin) +
+      p('M8 52Q8 8 50 7Q92 8 92 52q-6 9-13 1q-7 9-14 1q-7 9-15 1q-8 8-15 0q-7 8-14-1q-7 8-13-2Z', TEAL) + n('M70 14q19 11 18 37q-4 5-8 0q0-22-10-37z', DEEP) + l('M19 36q3-12 12-17', 5, PAPER) +
+      face(49, 35, { L: 0.68, R: 0.5, lid: MIST, mouth: 'oh', w: 9, my: 12, gap: 11, px: 0.3 }),
+    brain: () =>
+      p('M52 84q3 8 1 13h12q0-9 2-15', BLUSH) + p('M50 13Q61 4 72 13Q86 13 88 28Q98 37 92 51Q95 66 82 71Q78 84 62 82Q50 90 39 82Q22 84 17 70Q4 64 8 49Q2 35 13 27Q16 12 29 13Q40 4 50 13Z', BLUSH) +
+      l('M50 13q-4 8 1 15M29 13q5 4 3 11M13 27q8-2 12 5q8-2 11 4M8 49q7-4 11 1M17 70q2-8 10-7M39 82q-2-6 3-9M62 82q0-7-6-9M82 71q-9-2-9-9M92 51q-7-5-12 0M88 28q-9-1-10 7q-7-3-12 3M72 13q-8 2-7 10', 3.2, BRICK) +
+      face(50, 48, { L: 0.5, R: 0.4, lid: CREAM, px: 0.2, py: -0.8, brow: 'high', mouth: 'dot', w: 8, my: 13, gap: 10 }),
+    whoopee: () =>
+      p('M60 24L66 3q10-5 20 3L77 33Z', BRICK) + e(76, 5.5, 10, 4, INK, 'transform="rotate(14 76 5.5)"') +
+      p('M46 20Q86 22 88 59Q86 95 46 95Q6 94 6 58Q7 21 46 20Z', TOMATO) + n('M76 33q14 20 3 40q-9 19-34 19q-18 0-28-10q36 8 51-12q12-16 8-37z', BRICK) + l('M15 52q3-15 15-21', 5, BLUSH) + l('M60 26l6 6M67 24l5 7', 2.8) +
+      face(45, 56, { L: 0.6, R: 0.25, lid: BLUSH, mouth: 'lick', w: 16, my: 16, gap: 11, r: 6.6 }),
+
+    // Hairy
+    wig: () =>
+      p('M50 6Q76 2 85 25Q98 40 89 58Q99 76 86 90Q74 99 67 89Q72 70 65 47Q50 45 36 48Q28 70 34 89Q26 99 14 90Q2 76 11 58Q2 40 15 25Q24 2 50 6Z', MUSTARD) +
+      n('M36 48Q50 45 65 47Q71 66 67 86Q50 90 34 87Q29 68 36 48Z', INK) + l('M50 8Q42 26 46 44M50 8Q62 24 56 44M30 15Q20 34 24 54M72 15Q82 34 77 56M16 64q-3 12 5 24M85 64q3 12-5 24M25 62q-3 14 2 25M76 64q2 12-2 24', 3, BROWN) +
+      p('M36 48Q50 45 65 47', 'none', thin) +
+      face(50, 31, { L: 0.55, R: 0.55, lid: STRAW, mouth: 'dot', my: -100, gap: 10, px: -0.3, tilt: 2 }),
+    mop: () =>
+      l('M50 2V46', 10) + l('M50 2V46', 3.6, MUSTARD) + p('M34 42h32l4 12H30Z', TOMATO) +
+      p('M30 53Q10 62 7 88q-1 9 6 5q2 7 9 1q4 7 10 0q5 7 11 0q6 6 11 0q6 6 11-1q6 6 10-1q8 4 9-3q8 2 7-6Q88 62 70 53Z', CREAM) +
+      l('M31 57Q20 72 20 91M40 75q-3 9-2 17M62 76q3 8 3 16M70 57Q82 70 84 88M51 82v11', 2.8) +
+      face(50, 66, { L: 0.4, R: 0.4, lid: SAND, brow: 'sad', mouth: 'glum', w: 13, my: 15, gap: 9.5, py: 1 }),
+    guineapig: () =>
+      p('M22 88q-3 8 5 8h8l1-7M64 88l2 8h10q5-3 1-9', BLUSH, thin) +
+      p('M8 62Q8 34 38 32Q74 24 90 46Q102 74 82 90Q56 96 24 91Q8 84 8 62Z', CREAM) + n('M52 30Q76 27 89 47Q99 73 81 88Q70 91 62 91Q49 60 52 30Z', BROWN) + n('M14 46Q21 35 38 34Q32 46 33 58Q22 66 11 60Q10 52 14 46Z', SOOT) +
+      p('M8 62Q8 34 38 32Q74 24 90 46Q102 74 82 90Q56 96 24 91Q8 84 8 62Z') +
+      l('M57 42l7 8M70 38l6 9M82 52l4 9M66 62l6 9M80 72l3 9M58 78l6 7M47 84l5 6', 3) +
+      p('M34 34q-6-16 7-15q10 3 7 15', BLUSH, thin) + e(11, 68, 4.4, 3.4, TOMATO, 'stroke-width="2.4"') +
+      face(27, 60, { L: 0.45, R: 0.6, lid: SAND, px: -0.5, mouth: 'grit', w: 9, mx: -6, my: 17, gap: 9, r: 5.6 }),
+    duster: () => {
+      // Held the way it is used: handle up, three tiers of feathers hanging down.
+      const plume = (x, turn, top, tip, fill) => g(`rotate(${turn} 50 26)`,
+        p(`M${x - 8} ${top}Q${x - 14} ${tip - 14} ${x} ${tip}Q${x + 14} ${tip - 14} ${x + 8} ${top}Z`, fill) + l(`M${x} ${top + 8}V${tip - 7}M${x} ${tip - 14}l-4-5M${x} ${tip - 14}l4-5`, 2.4, fill === TOMATO ? BRICK : TOMATO));
+      return g('translate(13 2) scale(.87) rotate(28 50 50)',
+        l('M50-26V28', 11) + l('M50-26V28', 4.4, MUSTARD) +
+        [[50, 30], [50, -30], [50, 15], [50, -15], [50, 0]].map(([x, t]) => plume(x, t, 34, 106, TOMATO)).join('') +
+        [[50, 33], [50, -33], [50, 11], [50, -11]].map(([x, t]) => plume(x, t, 30, 84, BLUSH)).join('') +
+        p('M44 24Q24 32 22 54Q28 64 36 56Q42 66 50 57Q58 66 64 56Q72 64 78 54Q76 32 56 24Z', TOMATO) + l('M34 36q-4 5-5 11M66 36q4 5 5 11', 2.4, BRICK) +
+        p('M40 20h20l3 9H37z', DEEP, thin) +
+        g('translate(50 43) rotate(-28)', face(0, 0, { L: 0.3, R: 0.55, lid: BLUSH, px: 0.5, mouth: 'droop', w: 9, my: 12.5, gap: 8, r: 6 })));
+    },
+
+    // Holey
+    cheese: () =>
+      p('M6 52L70 17Q92 24 95 50V84H6Z', MUSTARD) + p('M6 52L70 17Q92 24 95 50Z', STRAW) + p('M6 52H95') +
+      [[19, 66, 6, 5], [84, 65, 6, 7], [70, 78, 5, 4], [33, 79, 5, 4], [66, 33, 9, 5], [43, 44, 5, 2.6]].map(a => e(...a, BROWN, thin)).join('') + p('M6 72q8-1 8 6t-8 6z', BROWN, thin) +
+      face(50, 62, { L: 0.35, R: 0.35, lid: STRAW, px: 0.8, mouth: 'slant', w: 12, my: 14, gap: 9 }),
+    sponge: () =>
+      p('M9 30Q8 20 18 22L82 17Q92 17 91 27L94 60H7Z', STRAW) + p('M7 58Q50 55 94 58V79Q94 86 86 86H14Q6 86 6 78Z', DEEP) + l('M14 71l6-5M26 77l7-6M42 71l6-5M58 77l7-6M72 71l6-5M84 77l5-4', 2.6, TEAL) +
+      [[20, 32, 4, 3], [76, 27, 5, 4], [84, 44, 3.4, 4], [18, 48, 4, 4], [32, 26, 3, 2.4], [60, 24, 3, 2.4], [70, 49, 3, 3]].map(a => e(...a, BROWN, 'stroke-width="2.4"')).join('') +
+      c(85, 9, 5, MIST, thin) + c(95, 15, 3, MIST, 'stroke-width="2.4"') +
+      face(45, 37, { L: 0.65, R: 0.65, lid: MUSTARD, mouth: 'wave', w: 12, my: 13, gap: 9, brow: 'sad' }),
+    colander: () =>
+      p('M8 40Q-4 38 1 50q4 7 12 4M92 40q12-2 7 10q-4 7-12 4', 'none', 'stroke-width="5"') + p('M34 84h32l5 11H29Z', TEAL) + p('M8 38H92Q92 86 50 87Q8 86 8 38Z', MIST) + n('M84 40q-2 38-34 44q36 0 38-44z', TEAL) + p('M5 32H95v9H5Z', MIST) +
+      dots([[18, 50], [22, 62], [32, 74], [43, 80], [57, 80], [68, 74], [78, 62], [82, 50], [50, 72], [29, 50, .9], [71, 50, .9]], 2.9, INK) +
+      face(50, 53, { L: 0.5, R: 0.7, lid: TEAL, mouth: 'frown', w: 11, my: 12, gap: 9.5, px: -0.2 }),
+    crumpet: () =>
+      p('M7 47V66Q10 88 50 89Q90 88 93 66V47Z', BROWN) + l('M20 78v4M35 82v4M65 82v4M80 78v4', 2.6) + e(50, 45, 43, 27, STRAW) +
+      [[18, 40], [25, 31], [37, 25], [51, 23], [14, 50], [22, 54], [32, 62], [45, 66], [60, 66], [72, 61], [84, 42], [83, 52], [32, 35], [50, 32], [77, 51]].map(([x, y], i) => e(x, y, 2.6 + (i % 3) * .6, 2 + (i % 2) * .6, BROWN, 'stroke-width="2"')).join('') +
+      p('M62 22l17 4l-3 13l-17-4z', PAPER, thin) + n('M60 36l15 3q3 9-3 8q-4 6-8-1q-5-1-4-10z', MUSTARD) +
+      face(46, 46, { L: 0.2, R: 0.5, lid: SAND, px: -0.6, py: 0.2, mouth: 'oh', w: 9, my: 12, gap: 9, r: 5.8 }),
+
+    // Toothy
+    zip: () =>
+      p('M30 98V58L10 6H26L46 50V98Z', DEEP) + p('M70 98V58L90 6H74L54 50V98Z', DEEP) +
+      [[28, 12], [31.5, 20], [35, 28], [38.5, 36]].map(([x, y]) => p(`M${x} ${y}l7-3l2 5l-7 3z`, STRAW, 'stroke-width="2.2"')).join('') + [[72, 12], [68.5, 20], [65, 28], [61.5, 36]].map(([x, y]) => p(`M${x} ${y}l-7-3l-2 5l7 3z`, STRAW, 'stroke-width="2.2"')).join('') +
+      p('M43 76h14v22H43z', STRAW, 'stroke-width="2.4"') + l('M43 81h14M43 87h14M43 93h14', 2.2) +
+      p('M34 40Q50 32 66 40L62 71Q50 76 38 71Z', MUSTARD) + p('M46 72h8l4 16q-8 6-16 0z', MUSTARD, thin) + c(50, 84, 2.2, INK, 'stroke="none"') +
+      face(50, 50, { L: 0.5, R: 0.5, lid: STRAW, mouth: 'zig', w: 13, my: 12.5, gap: 7.6, r: 5.6, brow: 'flat' }),
+    saw: () => g('rotate(-14 50 50)',
+      p('M30 34L101 39V54L95 62l-5-5l-5 7l-5-6l-5 7l-5-6l-5 8l-5-6l-5 8l-5-6l-5 8l-5-6l-5 8l-5-6L32 75Z', MIST) + n('M34 38L98 42v4L34 44z', PAPER) + c(93, 47, 2.6, INK, 'stroke="none"') +
+      p('M36 24L20 22Q-2 26-1 52Q0 80 20 84L37 82Q31 72 33 66L24 68Q13 66 14 52Q14 40 24 39L35 41Q31 31 36 24Z', TOMATO) + dots([[28, 31], [28, 75]], 2.8, INK) +
+      g('translate(62 50) rotate(14)', face(0, 0, { L: 0.3, R: 0.3, lid: TEAL, brow: 'cross', mouth: 'flat', w: 9, my: 11, gap: 8, r: 5.4, px: 0.4, py: 0.2 }))),
+    comb: () => g('rotate(-8 50 50)',
+      p('M6 24Q6 16 14 16H86Q94 16 94 24V86q-3 5-6 0V50H83V88q-3 5-6 0V50H72V88q-3 5-6 0V50H61V68l-5 3V50H50V88q-3 5-6 0V50H39V88q-3 5-6 0V50H28V88q-3 5-6 0V50H17V86q-3 5-7 0Z', TEAL) + n('M9 43H91v5H9z', DEEP) + l('M14 23H40', 3.4, PAPER) +
+      face(50, 31, { L: 0.45, R: 0.45, lid: MIST, px: -0.8, mouth: 'flat', w: 9, my: 10, gap: 13, r: 5.6, mx: 0, py: 0.7 })),
+    dentures: () =>
+      p('M14 44Q10 12 50 11Q90 12 86 44Q82 52 76 46Q50 36 24 46Q18 52 14 44Z', BLUSH) +
+      p('M22 45q-1-9 7-10q6 1 6 9q2-10 8-10q6 0 7 9q1-9 7-9q6 0 8 10q0-8 6-9q8 1 7 10l-2 9q-4 4-6-2q-3 7-7 0q-3 6-6 0q-4 7-7 0q-4 6-7 0q-3 6-6 0q-4 6-7 1q-4 4-6-1z', PAPER, thin) +
+      p('M16 66Q8 92 50 93Q92 92 84 66Q80 60 75 66Q50 77 25 66Q20 60 16 66Z', BLUSH) + p('M24 67l3-7q5-3 7 3q4-5 8 1q4-4 8 0q4-4 8 0q4-6 8-1q2-6 7-3l3 7q-2 10-8 7q-4 7-9 2q-4 5-9 1q-5 4-9-1q-5 5-9-2q-6 3-8-7z', PAPER, thin) +
+      face(50, 23, { L: 0.25, R: 0.45, lid: TOMATO, px: 0.2, mouth: 'dot', my: 100, gap: 10.5, r: 6, brow: undefined, tilt: -4 }),
+
+    // Hot
+    toaster: () =>
+      p('M24 34V14Q23 4 34 5Q45 4 44 14V34ZM54 34V10Q53 0 64 1Q75 0 74 10V34Z', MUSTARD) + n('M28 32V15q0-7 6-7q7 0 7 7V32zM58 32V11q0-7 6-7q7 0 7 7V32z', CREAM) +
+      p('M8 86V44Q8 30 22 30H78Q92 30 92 44V86Z', MIST) + n('M80 33q9 1 9 11V83H78V44q0-7 2-11z', TEAL) + p('M5 84H95V93H5Z', SOOT) + p('M91 46h6v12h-6z', TOMATO, thin) + l('M20 37H46', 3.4, PAPER) + p('M16 76H30', 'none', thin) + c(74, 75, 4, TOMATO, 'stroke-width="2.6"') +
+      face(47, 54, { L: 0.58, R: 0.58, lid: TEAL, mouth: 'flat', w: 16, my: 16, gap: 11, r: 6.8, py: 1 }),
+    kettle: () =>
+      p('M22 40Q22 6 52 6Q82 6 82 40', 'none', 'stroke-width="12"') + p('M22 40Q22 6 52 6Q82 6 82 40', 'none', `stroke="${SOOT}" stroke-width="4.5"`) +
+      p('M20 62L3 46L10 38L32 50Z', TOMATO) + l('M4 32q-4-5 0-9t0-9M13 29q-4-5 0-9', 3) + p('M24 46Q52 32 80 46Q92 62 90 88Q52 98 14 88Q12 62 24 46Z', TOMATO) + n('M76 46q11 16 10 40q-8 3-18 4q10-20 8-44z', BRICK) + p('M36 42q16-8 32 0z', BRICK, thin) + c(52, 34, 5, MUSTARD, thin) + l('M25 62q2-7 6-10', 4.6, BLUSH) +
+      face(50, 62, { L: 0.1, R: 0.1, lid: BLUSH, px: 0, py: 0, brow: 'cross', mouth: 'wail', w: 16, my: 18, gap: 10.5, r: 6.4 }),
+    iron: () =>
+      p('M34 44Q30 22 46 20H74Q88 20 88 34V50', 'none', 'stroke-width="13"') + p('M34 44Q30 22 46 20H74Q88 20 88 34V50', 'none', `stroke="${DEEP}" stroke-width="5.5"`) + p('M86 24q10-6 9-20', 'none', 'stroke-width="4"') +
+      p('M3 80Q14 46 46 43H86Q95 43 95 54V80Z', TEAL) + n('M84 46q8 0 8 8V76H80q6-14 4-30z', DEEP) + p('M1 79H97V90H-1Z', MIST) + l('M8 96h10M30 97h12M56 96h10M78 97h12', 3) +
+      face(58, 59, { L: 0.45, R: 0.3, lid: MIST, px: -0.9, mouth: 'droop', w: 12, my: 12.5, gap: 10, r: 6 }),
+    hairdryer: () =>
+      p('M52 52L62 90Q50 98 42 92L34 54Z', DEEP) + p('M52 92q2 8 12 4t14 3', 'none', 'stroke-width="4.5"') + p('M6 24H24V56H6Q2 40 6 24Z', SOOT) + l('M12 28V52', 3, SAND) + p('M20 20Q40 6 66 10Q94 15 94 40Q93 64 64 67Q40 68 20 58Z', MUSTARD) + n('M80 20q12 10 9 25q-4 16-26 18q-20 0-38-8q32 6 46-6q12-11 9-29z', BROWN) +
+      l('M84 32v14M77 29v3', 2.8) + p('M44 70l7-2l2 9l-7 2z', TOMATO, 'stroke-width="2.6"') +
+      face(50, 32, { L: 0.3, R: 0.65, lid: STRAW, px: -0.4, py: 0.2, mouth: 'oh', w: 12, my: 15, gap: 10, r: 6.4, tilt: -3 }),
+
+    // Loud
+    alarmclock: () =>
+      l('M28 82l-9 13M72 82l9 13', 8) + p('M10 32Q6 12 24 9Q36 8 40 18ZM90 32Q94 12 76 9Q64 8 60 18Z', MUSTARD) + l('M50 16V6', 5) + p('M42 5h16', 'none', 'stroke-width="6"') + c(50, 54, 37, TOMATO) + c(50, 54, 28, PAPER) +
+      l('M50 30v4M50 75v4M26 54h4M70 54h4', 3.4) + l('M50 55L66 42M50 55L41 69', 4) + c(50, 55, 2.6, TOMATO, 'stroke-width="2"') + l('M4 48l-3 0M6 60l-4 2M96 48l3 0M94 60l4 2', 3.4) +
+      face(49, 46, { L: 0.05, R: 0.05, lid: SAND, py: 0, brow: 'high', mouth: 'dot', my: 100, gap: 11, r: 6.4 }),
+    bagpipes: () =>
+      l('M44 44L22 4M58 42L54 2M70 46L86 6', 10) + l('M44 44L22 4M58 42L54 2M70 46L86 6', 3.8, BROWN) + l('M26 2l-8 5M49 2h10M81 3l9 4', 7) + l('M30 24l8-4M51 22h9M74 21l9 4', 6, INK) +
+      l('M22 62L6 46', 8) + l('M22 62L6 46', 3, SAND) + p('M14 60Q20 34 54 36Q94 40 92 64Q88 88 54 86Q18 86 14 60Z', TOMATO) + n('M36 38l7-1l3 48l-7-1zM66 38l7 2l-1 43l-7 2z', DEEP) + n('M16 54h75v6H15zM20 74h66l-4 5H25z', MUSTARD) + p('M14 60Q20 34 54 36Q94 40 92 64Q88 88 54 86Q18 86 14 60Z') +
+      l('M40 86L32 99', 10) + l('M40 86L32 99', 3.8, BROWN) + n('M39 50q15-7 30 0q5 20-15 22q-20-2-15-22z', TOMATO) +
+      face(54, 56, { L: 0.3, R: 0.3, lid: BLUSH, brow: 'sad', mouth: 'wail', w: 13, my: 13, gap: 9, px: 0.4, r: 6 }),
+    rubberchicken: () => g('rotate(-9 50 50)',
+      p('M44 80l-6 15l-7 2M44 80l0 0M58 80l5 15l8 1', 'none', 'stroke-width="7"') + l('M44 80l-6 15l-7 2M38 95l1 5M58 80l5 15l8 1M63 95l-1 5', 2.8, MUSTARD) +
+      p('M42 34Q40 46 30 58Q22 76 36 84Q52 90 66 84Q80 76 71 58Q60 46 60 32Z', STRAW) + p('M33 56Q20 60 15 74Q22 76 32 70M69 56q13 4 18 17q-8 3-18-3', STRAW) + l('M46 62h1M57 66h1M50 74h1M60 76h1M41 74h1', 3.4, BROWN) +
+      p('M38 9q-2-9 6-7q5-6 9 0q9-3 8 6z', TOMATO, thin) + p('M34 22Q34 6 50 6Q66 7 66 22Q66 38 51 39Q35 38 34 22Z', STRAW) + p('M28 27L44 21L60 27Q52 34 44 33Q34 34 28 27Z', MUSTARD, thin) + l('M30 27H58', 2.4) + p('M40 36q-6 9 1 11q6-2 4-11z', TOMATO, thin) +
+      face(48, 16, { L: 0.15, R: 0.4, lid: SAND, px: -0.8, py: 0, mouth: 'dot', my: 100, gap: 7.4, r: 5.6, tilt: 4 })),
+    trumpet: () =>
+      p('M4 36V54', 'none', 'stroke-width="8"') + p('M5 45H24', 'none', 'stroke-width="8"') + l('M6 45H24', 2.6, MUSTARD) +
+      p('M26 74Q12 74 12 60T26 46H54Q78 44 92 12V88Q78 64 54 64', BROWN) + p('M22 39H52Q78 38 94 8V90Q78 60 52 58H28q-6 0-6 5t6 5h26v8H26Q12 76 12 62T24 50Z', MUSTARD) +
+      [26, 37, 48].map(x => p(`M${x} 28h8v46h-8z`, STRAW, thin) + l(`M${x + 4} 28V20M${x} 19h8`, 4.4)).join('') + e(93, 49, 4.5, 41, BROWN) +
+      face(74, 46, { L: 0.5, R: 0.2, lid: STRAW, px: 0.6, mouth: 'oh', my: 10.5, w: 8, gap: 6.6, r: 5.6 }),
+
+    // Curved
+    banana: () =>
+      p('M18 6L30 3L33 14Q34 52 62 68Q78 76 90 71L96 77L90 84Q66 98 40 82Q10 62 18 16Z', STRAW) + n('M19 30Q20 62 46 78Q68 90 88 81Q66 94 41 79Q16 62 19 30Z', MUSTARD) + p('M18 6L30 3L32 12L18 14Z', BROWN, thin) + p('M90 71L96 77L90 84L86 77Z', SOOT, thin) + l('M28 18Q30 50 52 68', 2.8, BROWN) + dots([[24, 36], [68, 82], [75, 78, .8]], 2.4, BROWN) +
+      face(41, 61, { L: 0.6, R: 0.4, lid: MUSTARD, px: 0.5, mouth: 'smile', w: 10, my: 13, gap: 8, r: 5.6, tilt: 32 }),
+    boomerang: () =>
+      p('M8 40Q-2 30 8 21Q16 14 30 15Q62 15 78 24Q92 33 90 52Q88 74 82 88Q76 99 65 93Q56 88 60 76Q64 62 60 54Q54 46 34 46Q16 46 8 40Z', MUSTARD) + n('M84 30q6 8 5 22q-2 22-9 36q-3 6-8 6q10-20 12-42q1-12 0-22z', BROWN) +
+      p('M18 15.5Q22 30 17 44l11 2Q32 30 28 15z', TEAL, thin) + p('M59 79Q72 78 86 82l3-11Q74 66 61.5 68z', TOMATO, thin) + l('M38 22q10 0 16 2M40 39q6 0 10 1', 2.8, BROWN) +
+      l('M20 62q14 4 20 20M8 70q12 4 18 20', 4) +
+      face(66, 36, { L: 0.45, R: 0.45, lid: STRAW, px: -0.5, py: -0.9, mouth: 'frown', w: 10, my: 13, gap: 9, r: 6, brow: 'one', tilt: 14 }),
+    croissant: () =>
+      p('M4 72Q-2 62 8 56Q8 36 26 32Q34 16 52 18Q70 16 77 32Q95 38 93 57Q103 64 96 74Q86 80 78 70Q66 58 51 59Q36 58 24 70Q14 80 4 72Z', MUSTARD) + n('M14 74Q24 70 30 62Q40 55 51 56Q62 55 72 62Q80 70 88 74Q80 78 74 70Q64 62 51 62Q38 62 28 70Q20 78 14 74Z', BROWN) +
+      l('M8 56Q17 60 20 71M26 32Q27 48 35 60M77 32Q76 48 68 60M93 57Q84 60 82 71', 3.4) + l('M40 22q-3 6-2 11M61 21q4 6 3 12M16 46q3 3 4 7M85 46q-3 3-4 7', 2.8, BROWN) +
+      face(51, 40, { L: 0.5, R: 0.5, lid: STRAW, px: 0.1, py: 1, mouth: 'smirk', w: 10, my: 12.5, gap: 9, r: 6, brow: 'flat' }),
+    moonlamp: () =>
+      p('M28 90Q50 80 72 90V96H28Z', BROWN) + l('M50 78V88', 7) + p('M72 94q14 2 14-10t10-10', 'none', 'stroke-width="4"') + p('M62 4Q26 2 16 34Q8 66 36 80Q62 90 82 70Q58 74 48 54Q38 28 62 4Z', PAPER) + n('M20 34Q12 62 36 76Q58 85 74 72Q50 80 32 64Q20 52 20 34Z', STRAW) + c(36, 20, 3.4, SAND, 'stroke-width="2.4"') + c(44, 72, 3, SAND, 'stroke-width="2.4"') + c(58, 75, 2, SAND, 'stroke-width="2"') +
+      l('M70 24l5-5M76 38h7M73 52l6 4', 3.6, MUSTARD) +
+      face(32, 44, { L: 0.72, R: 0.72, lid: STRAW, mouth: 'oh', w: 8, my: 13, gap: 7.6, r: 5.8, tilt: -8 }),
+
+    // Flat
+    pancake: () =>
+      e(50, 78, 47, 14, MIST) + p('M7 56V64Q12 86 50 87Q88 86 93 64V56Z', BROWN) + e(50, 54, 43, 27, STRAW) + e(50, 54, 36, 21, 'none', `stroke="${MUSTARD}" stroke-width="3"`) +
+      p('M26 40Q28 28 50 29Q74 27 76 39Q92 43 88 60q1 16-5 15q-5-1-4-11q-2-9-9-9Q48 48 36 50Q23 50 26 40Z', BROWN, thin) + p('M44 24l20 3l-4 13l-20-3z', PAPER) + p('M44 24l20 3l6-5l-19-3z', STRAW, thin) +
+      face(42, 59, { L: 0.55, R: 0.55, lid: MUSTARD, px: 0.7, mouth: 'flat', w: 12, my: 12, gap: 9.5, r: 6, tilt: -2 }),
+    vinyl: () =>
+      p('M4 12H62V88H4Z', MUSTARD) + n('M7 62H59V85H7z', TOMATO) + l('M12 22h16', 4) + c(58, 50, 38, SOOT) + c(58, 50, 31.5, 'none', `stroke="${INK}" stroke-width="2.6"`) + c(58, 50, 25.5, 'none', `stroke="${INK}" stroke-width="2.6"`) + l('M30 34q5-9 13-13M86 66q-5 9-13 13', 3.4, SAND) + c(58, 50, 19, TOMATO) + c(58, 57, 2.4, INK, 'stroke="none"') +
+      face(58, 46, { L: 0.4, R: 0.6, lid: BLUSH, px: -0.3, mouth: 'dot', my: 100, gap: 8, r: 5.4, tilt: 12 }),
+    doormat: () =>
+      l('M7 34L2 32M8 42L2 41M7 50H1M7 58L2 59M7 66L2 68M93 34l5-2M92 42l6-1M93 50h6M93 58l5 1M93 66l5 2', 3.4, BROWN) + p('M9 27L91 25L93 75L7 77Z', BROWN) + p('M17 34L83 32L85 68L15 70Z', MUSTARD, thin) +
+      l('M23 54v10M23 59h7M30 54v10M36 54v10M36 54h5M36 59h4M36 64h5M46 54v10h5M56 54v10h5M70 54q-5 0-5 5t5 5t5-5t-5-5', 3) +
+      face(50, 43, { L: 0.62, R: 0.62, lid: STRAW, py: 1, px: -0.1, mouth: 'dot', my: 100, gap: 10, r: 5.8, brow: 'sad' }),
+    pizza: () =>
+      p('M50 9Q92 10 92 52Q91 93 50 94Q8 93 8 52Q9 10 50 9Z', BROWN) + n('M50 16Q85 17 85 52Q84 86 50 87Q15 86 15 52Q16 17 50 16Z', STRAW) + n('M50 16Q85 17 85 52Q84 86 50 87Q15 86 15 52Q16 17 50 16Zm0 4Q20 21 19 52Q20 82 50 83Q80 82 81 52Q80 21 50 20Z', TOMATO) +
+      [[31, 34, 7], [68, 30, 7], [75, 54, 6.5], [28, 62, 7.5], [55, 77, 7]].map(a => c(...a, TOMATO, thin)).join('') + n('M44 27q5-5 9 0q-3 5-9 0zM62 64q6-3 8 2q-4 3-8-2zM38 76q5-3 7 1q-4 3-7-1z', DEEP) + l('M50 52L73 14M50 52L92 38', 3) + l('M50 9Q92 10 92 52', 0.1) +
+      face(48, 50, { L: 0.35, R: 0.55, lid: MUSTARD, px: 0.2, mouth: 'lick', w: 12, my: 13, gap: 9, r: 6.2, tilt: -6 }),
+
+    // Sticky
+    honey: () =>
+      l('M66 24L84-2', 8) + l('M66 24L84-2', 3, BROWN) + p('M18 34Q16 26 24 26H76Q84 26 82 34Q92 42 91 60Q92 84 78 93H22Q8 84 9 60Q8 42 18 34Z', MUSTARD) + n('M78 36q9 8 9 24q0 20-11 29H66q14-20 12-53z', BROWN) + p('M15 20H85V32H15Z', CREAM) + p('M27 32q0 12 5 12t5-12', MUSTARD, thin) + l('M17 54q1-8 5-12', 4.6, STRAW) +
+      p('M50 46L72 58V80L50 90L28 80V58Z', CREAM, thin) +
+      face(50, 65, { L: 0.7, R: 0.45, lid: STRAW, mouth: 'smile', w: 11, my: 12.5, gap: 8.8, r: 5.8, px: 0 }),
+    glue: () =>
+      p('M44 22L47 3H55L58 22Z', MUSTARD) + p('M36 21H66V32H36Z', MUSTARD) + p('M30 42Q30 31 40 31H62Q72 31 72 42V86Q72 96 62 96H40Q30 96 30 86Z', PAPER) + n('M63 33q6 1 6 9V86q0 7-7 7h-4q6-3 6-10V43z', SAND) + p('M30 47H72V80H30Z', TOMATO) +
+      p('M51 3q8-5 13 2t12 4q11-2 11 11v10q0 7-5 7t-5-7v-5q-1-4-7-2q-12 1-16-9z', PAPER, thin) + l('M38 88H56', 3) +
+      face(51, 58, { L: 0.45, R: 0.45, lid: BLUSH, px: 0.9, py: -0.2, mouth: 'flat', w: 9, my: 14, gap: 8.8, r: 6, brow: 'high' }),
+    gum: () => g('rotate(14 50 50)',
+      p('M30 60V8Q40 2 50 7T70 5V60Z', BLUSH) + l('M37 14h4M47 17h4M58 13h4M38 24h4M60 23h4', 2.8, TOMATO) +
+      p('M26 62L14 42l9 2l1-9l8 9l6-8l5 9l7-9l6 9l7-9l5 8l9-8l0 10l9-2L74 62Z', MIST) +
+      p('M26 56H74V99H26Z', TOMATO) + n('M28 84H72V92H28z', PAPER) + l('M26 84H74M26 92H74', 2.6) + n('M67 58h5v24h-5z', BRICK) +
+      g('translate(49 68) rotate(-8)', face(0, 0, { L: 0.3, R: 0.3, lid: BLUSH, px: -0.5, py: 0.3, mouth: 'dot', w: 12, my: 11, gap: 10, r: 6.4 }))),
+    tape: () =>
+      p('M6 88Q4 60 16 54H60L90 66L96 62V92H8Z', DEEP) + n('M10 84H92V90H10z', '#2C5551') + c(42, 44, 35, STRAW) + c(42, 44, 35, 'none') + c(42, 44, 28, 'none', `stroke="${BROWN}" stroke-width="2.6"`) + p('M76 48L92 62l-4 5L70 58', STRAW, thin) + p('M84 58l3 6l3-4l3 5l4-5', 'none', thin) + c(42, 44, 20, PAPER) +
+      face(42, 42, { L: 0.55, R: 0.3, lid: SAND, px: 0.5, mouth: 'slant', w: 8, my: 11, gap: 7.8, r: 5.6, tilt: 6 }),
+
+    // Hand-shaped
+    sock: () =>
+      p('M28 4H66L68 46Q86 58 94 74Q96 92 78 95Q56 98 38 82Q27 72 28 54Z', CREAM) + n('M30 25h37v8H30zM30 40h37l1 6l-1 2H30z', TOMATO) + p('M28 54Q46 56 42 84Q27 74 28 54Z', TOMATO, thin) + p('M80 58Q72 76 80 95Q96 92 94 74Q88 64 80 58Z', TOMATO, thin) + e(87, 84, 4, 4.6, BLUSH, 'stroke-width="2.6"') +
+      p('M28 4H66L68 46Q86 58 94 74Q96 92 78 95Q56 98 38 82Q27 72 28 54Z') + p('M25 3H69V17H25Z', TOMATO) + l('M34 4v12M43 4v12M52 4v12M61 4v12', 2.6, BRICK) +
+      face(58, 65, { L: 0.65, R: 0.45, lid: SAND, px: 0.7, mouth: 'droop', w: 11, my: 13.5, gap: 8.4, r: 5.8, tilt: 16 }),
+    mitten: () =>
+      p('M26 72V34Q26 6 50 6Q72 7 72 34V40Q82 28 91 36Q97 46 84 58Q78 66 72 72Z', TEAL) + n('M62 12q7 8 7 24v32H62z', DEEP) + p('M22 70H76V94H22Z', CREAM) + l('M33 72v20M43 72v20M54 72v20M65 72v20', 2.8) + l('M49 14v10M44.5 16.5l9 5M53.5 16.5l-9 5', 2.8, PAPER) + p('M24 84q-14 2-12-14t-8-20', 'none', 'stroke-width="3.4"') +
+      face(48, 41, { L: 0.5, R: 0.5, lid: MIST, px: 0.3, py: 0, mouth: 'frown', w: 12, my: 14, gap: 9, brow: 'sad' }),
+    ovenglove: () =>
+      p('M50 4q-8-6-8 2M50 4', 'none', thin) +
+      p('M28 88L24 40Q22 6 50 5Q76 5 76 36L77 42Q86 34 94 42Q100 54 88 66L77 76L76 88Z', TOMATO) + l('M27 30L50 6M26 54L74 15M27 76L77 32M44 86L92 44M34 12L76 52M25 26L77 74M26 50L62 86M27 72L42 87M78 42L92 58', 2.4, BRICK) + p('M28 88L24 40Q22 6 50 5Q76 5 76 36L77 42Q86 34 94 42Q100 54 88 66L77 76L76 88Z') +
+      p('M22 82H80V96H22Z', MUSTARD) + p('M24 92q-14 4-12-6t12-2', 'none', 'stroke-width="3.6"') + n('M58 62q10-5 12 3q5 8-5 10q-11 1-7-13z', SOOT) + n('M33 29q17-7 33 0q5 22-16 25q-22-3-17-25z', TOMATO) +
+      face(49, 36, { L: 0.35, R: 0.35, lid: BLUSH, px: 0, py: -0.7, mouth: 'oh', w: 10, my: 13, gap: 9.2, r: 6.2, brow: 'sad' }),
+    puppet: () =>
+      p('M32 98V62H70V98Z', DEEP) + p('M34 74Q14 68 10 80q2 8 12 5l13 4zM68 74q20-6 24 6q-2 8-12 5l-13 4z', DEEP) + p('M28 92H74V99H28Z', CREAM, thin) +
+      l('M30 18Q22 2 30 4M40 12Q36-4 43 2M52 11Q52-6 58 1M63 14Q66-2 71 6M72 22q8-12 11-4', 6.5) + l('M30 18Q22 2 30 4M40 12Q36-4 43 2M52 11Q52-6 58 1M63 14Q66-2 71 6M72 22q8-12 11-4', 2.8, TOMATO) +
+      p('M16 42Q16 12 50 11Q85 12 85 42Q86 68 50 69Q15 68 16 42Z', STRAW) + p('M21 45Q50 37 80 45Q78 65 50 66Q24 65 21 45Z', INK) + n('M36 60q14-11 29 0q-5 4-15 4t-14-4z', TOMATO) + l('M21 45Q50 37 80 45') +
+      face(50, 27, { L: 0.2, R: 0.6, lid: MUSTARD, px: -0.2, py: 0.1, mouth: 'dot', my: 100, gap: 12, r: 7 }),
+
+    // Pouring
+    teapot: () =>
+      p('M78 46Q98 40 97 58Q94 76 74 76', 'none', 'stroke-width="11"') + p('M78 46Q98 40 97 58Q94 76 74 76', 'none', `stroke="${PAPER}" stroke-width="4"`) + p('M24 72Q8 66 10 48L2 42L12 33Q22 40 24 52Z', PAPER) + p('M50 32Q84 32 84 62Q83 84 66 92H34Q17 84 16 62Q17 32 50 32Z', PAPER) + n('M74 40q8 8 7 22q-2 18-16 27H54q20-16 20-49z', SAND) + p('M28 34Q32 22 50 21Q68 22 72 34Q50 42 28 34Z', TEAL) + c(50, 16, 5.5, TOMATO) +
+      [[27, 78], [72, 74], [50, 86]].map(([x, y]) => dots([[x - 3.4, y], [x + 3.4, y], [x, y - 3.4], [x, y + 3.4]], 2.8, TOMATO) + dots([[x, y]], 2, MUSTARD)).join('') +
+      face(49, 56, { L: 0.5, R: 0.3, lid: TEAL, px: 0, py: 0.5, mouth: 'smirk', w: 13, my: 15, gap: 10.5, r: 6.4, brow: 'high' }),
+    wateringcan: () =>
+      p('M50 40Q48 12 72 12Q98 14 90 60', 'none', 'stroke-width="11"') + p('M50 40Q48 12 72 12Q98 14 90 60', 'none', `stroke="${TEAL}" stroke-width="4"`) + p('M44 82L14 36L21 31L46 58Z', TEAL) + p('M4 42L25 22L30 29L9 48Z', MIST) + dots([[11, 41], [17, 35.5], [23, 30]], 1.8, INK) + l('M3 52v5M9 56v6M1 64v4', 3.4, DEEP) +
+      p('M42 40H88L92 92H38Z', TEAL) + n('M78 42h7l4 47H76z', DEEP) + p('M39 38H90V47H39Z', MIST) + l('M40 82H91', 3) +
+      face(62, 59, { L: 0.4, R: 0.4, lid: MIST, px: -0.9, py: 0.6, mouth: 'glum', w: 13, my: 15, gap: 9.8, r: 6.2 }),
+    vase: () =>
+      l('M48 30Q46 16 34 12', 4.6, DEEP) + l('M54 30Q56 12 70 8', 4.6, DEEP) + p('M34 12q-12-8-17 2q-3 9 6 9q-1 8 7 6q8-3 4-17z', TOMATO, thin) + p('M62 22q12-6 14 4q-8 5-14-4z', DEEP, 'stroke-width="2.6"') + c(74, 7, 6, MUSTARD, thin) +
+      p('M34 28H68Q66 36 62 40Q86 50 84 68Q82 84 66 95H36Q20 84 18 68Q16 50 40 40Q36 36 34 28Z', MIST) + n('M62 42q21 10 19 26q-2 14-16 24h-9q20-22 6-50z', TEAL) + p('M24 78q7-6 13 0t13 0t13 0t14 0', 'none', `stroke="${DEEP}" stroke-width="3.4"`) + l('M36 34H66', 2.8) + l('M70 49l-5 7l6 4', 2.6) +
+      face(50, 59, { L: 0.75, R: 0.55, lid: TEAL, px: 0.3, mouth: 'flat', w: 8, my: 12, gap: 10, r: 6.2 }),
+    gravyboat: () =>
+      e(48, 88, 38, 8, CREAM) + p('M36 78h24l5 9H31Z', PAPER) + p('M78 46Q99 36 97 54Q94 70 74 69', 'none', 'stroke-width="10.5"') + p('M78 46Q99 36 97 54Q94 70 74 69', 'none', `stroke="${PAPER}" stroke-width="3.8"`) + p('M1 28Q12 40 24 40Q54 46 82 38Q86 80 50 82Q18 82 14 54Q8 40 1 28Z', PAPER) + n('M78 42q0 34-28 38q34 0 29-38z', SAND) + p('M1 28Q24 24 42 32Q62 28 82 38Q54 47 24 42Q12 40 1 28Z', BROWN) + p('M3 31q-3 9 1 17q5 3 6-4q-1-7-3-9z', BROWN, thin) +
+      face(48, 57, { L: 0.3, R: 0.5, lid: SAND, px: 0.1, py: 0.9, mouth: 'zig', w: 13, my: 13.5, gap: 10, r: 6.2 }),
+
+    // Staring
+    gnome: () =>
+      p('M27 64Q12 80 14 96H86Q88 80 73 64Z', DEEP) + p('M14 85H86V92H14Z', BROWN, thin) + p('M44 83h13v11H44z', MUSTARD, thin) + p('M25 40Q20 74 50 88Q81 74 75 40Z', PAPER) + l('M36 66q2 8 7 11M64 66q-2 8-7 11M50 70v9', 2.8, SAND) + p('M29 38H71Q74 60 50 62Q26 60 29 38Z', BLUSH) +
+      p('M20 42Q26 14 58-1Q66 14 80 42Q50 32 20 42Z', TOMATO) + n('M58 3q9 18 17 35l-9-3q-2-18-8-32z', BRICK) + e(50, 54, 6, 5, TOMATO, thin) + p('M50 60q-9-3-18 4q9 6 18 0q9 6 18 0q-9-7-18-4z', PAPER, thin) +
+      face(50, 46, { L: 0, R: 0, lid: BLUSH, px: 0, py: 0, mouth: 'dot', my: 100, gap: 10.5, r: 6.4 }),
+    doll: () =>
+      p('M26 76Q12 84 10 98H90Q88 84 74 76Z', TEAL) + p('M22 30Q6 36 11 50Q4 60 12 68Q8 78 20 80Q30 78 28 66V34ZM78 30q16 6 11 20q7 10-1 18q4 10-8 12q-10-2-8-14V34Z', BROWN) + l('M12 50q8 3 14 0M13 67q7 2 13 0M88 50q-8 3-14 0M87 67q-7 2-13 0', 2.8) + p('M34 74l16 8l16-8l6 12l-22 5l-22-5z', PAPER, thin) +
+      p('M22 42Q22 12 50 12Q78 12 78 42Q78 78 50 80Q22 78 22 42Z', PAPER) + p('M20 44Q18 8 50 7Q82 8 80 44Q72 24 50 24Q28 24 20 44Z', BROWN) + p('M50 10l-17-8q-5 8 2 15zM50 10l17-8q5 8-2 15z', TOMATO, thin) + c(50, 10, 4, TOMATO, thin) + dots([[31, 60], [69, 60]], 5.4, BLUSH) + l('M62 27l-3 8l6 4l-3 7', 2.4) + l('M30 39l-4-3M34 36l-2-4M70 39l4-3M66 36l2-4', 2.4) +
+      n('M45 66q5-5 10 0q-5 6-10 0z', TOMATO) +
+      face(50, 46, { L: 0.05, R: 0.2, lid: BLUSH, px: 0.1, py: 0, mouth: 'dot', my: 100, gap: 12, r: 7.6 }),
+    dummy: () =>
+      p('M24 82Q8 86 6 99H94Q92 86 76 82Z', SOOT) + p('M34 80h32l-16 19z', PAPER, thin) + p('M50 86l-15-8v15zM50 86l15-8v15z', TOMATO, thin) + p('M21 44Q12 42 13 51t9 8M79 44q9-2 8 7t-9 8', STRAW) +
+      p('M21 36Q20 8 50 8Q80 8 79 36V62Q78 82 50 83Q22 82 21 62Z', STRAW) + p('M19 40Q14 6 46 5Q84 1 81 40L75 28Q52 26 40 14Q34 28 24 29Z', SOOT) + l('M39 58V82M61 58V82M39 58H61', 3.4) + p('M39 62H61V68H39Z', BRICK, 'stroke-width="2.6"') + n('M40 63h20v2.6H40z', PAPER) + dots([[30, 57], [70, 57]], 4.6, BLUSH) + p('M47 51q3 5 6 0', 'none', thin) +
+      face(50, 42, { L: 0.12, R: 0.12, lid: MUSTARD, px: 0.9, py: 0, brow: 'high', mouth: 'dot', my: 100, gap: 12, r: 7 }),
+    clownmask: () =>
+      p('M18 30Q2 20 5 36Q-6 44 5 52Q-4 66 12 66Q22 68 22 54ZM82 30q16-10 13 6q11 8 0 16q9 14-7 14q-10 2-10-12Z', TOMATO) + p('M50 8Q84 10 84 48Q82 88 50 94Q18 88 16 48Q16 10 50 8Z', PAPER) + p('M44 9q-7-9 1-9q6-3 9 1q8 2 2 9z', TOMATO, thin) + n('M28 26h12l-6 22zM60 26h12l-6 22z', TEAL) + n('M28 62l6-10l6 10zM60 62l6-10l6 10z', TEAL) +
+      p('M26 68Q50 62 74 68Q70 86 50 87Q30 86 26 68Z', TOMATO, thin) + p('M34 72Q50 68 66 72Q62 80 50 80Q38 80 34 72Z', INK, 'stroke="none"') + c(50, 57, 7.5, TOMATO) + l('M37 72v4M45 71v4M55 71v4M63 72v4', 3, PAPER) +
+      face(50, 42, { L: 0.3, R: 0.1, lid: TEAL, px: 0, py: 0.2, mouth: 'dot', my: 100, gap: 16, r: 7, brow: undefined })
+  };
+
+  const cache = {};
+  function item(id) {
+    drawing = id;
+    return cache[id] || (cache[id] = `<svg viewBox="-3 -3 106 106" aria-hidden="true"><g fill="none" stroke="${INK}" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">${DRAW[id]()}</g></svg>`);
+  }
+
+  // --- the shop ------------------------------------------------------------
+  // One room, four conditions: 0 shabby, 1 tatty, 2 failing, 3 condemned. Damage only ever adds up.
+  const WALLS = [[TEAL, '#8CB4AA'], ['#789E95', '#84A99F'], ['#6C8981', '#76938A'], ['#566A64', '#5F746D']];
+  const row = (from, step, count, fn) => Array.from({ length: count }, (_, i) => fn(from + step * i, i)).join('');
+
+  function scene(state) {
+    const [wall, stripe] = WALLS[state], worse = (level, ...art) => (state >= level ? art.join('') : '');
+    const rng = Rules.random('floor');
+    const window_ = (x, y) => g(`translate(${x} ${y})`,
+      p('M0 0H190V250H0Z', CREAM) + p('M18 18H172V232H18Z', state > 2 ? SOOT : MIST) + (state < 3 ? n('M21 150h28v-34h34v50h26v-76h30v60h30v79H21z', TEAL) + c(140, 56, 17, state ? CREAM : STRAW, thin) : '') +
+      l('M95 18V232M18 118H172', 8) + p('M-14 250H204V270H-14Z', CREAM) +
+      p('M60 250l5-34h34l5 34z', TOMATO) + l('M82 216q-4-26-22-30M82 216q2-34 24-38M82 216V178', 5, state ? BROWN : DEEP) + worse(1, l('M62 188q-10 4-12 16M108 180q12 2 14 14', 5, BROWN)) +
+      worse(1, l('M30 30l52 70M78 34L34 96', 5, INK) + p('M26 60l58 6v14l-58-6z', PAPER, thin)) +
+      worse(2, p('M-20 70L214 34l4 34L-16 106Z', BROWN) + p('M-16 176L212 150l2 34L-14 212Z', MUSTARD) + dots([[-4, 88], [200, 54], [-2, 192], [198, 170]], 5, INK)));
+    const door = (x, y) => g(`translate(${x} ${y})`,
+      p('M-16-16H196V574H-16Z', CREAM) + p('M0 0H180V574H0Z', worse(3, '1') ? INK : BRICK) +
+      g(state > 2 ? 'rotate(7 0 574)' : 'rotate(0)',
+        p('M0 0H180V574H0Z', TOMATO) + p('M24 28H156V236H24Z', state > 1 ? SOOT : MIST) + worse(2, l('M24 120l40-22l-6-34M64 98l38 24l54-16M102 122l-8 60l20 54', 4, MIST)) + p('M24 292H156V536H24Z', BRICK) + c(160, 268, 9, MUSTARD) +
+        g(`rotate(${[-4, 9, 24, 38][state]} 70 86)`, l('M50 104L90 62L128 104', 4) + p('M30 104H150V154H30Z', PAPER) + `<text x="90" y="140" font-size="38" text-anchor="middle" font-family="'Terrible Sign','Arial Black',sans-serif" fill="${INK}" stroke="none">${state < 3 ? 'OPEN' : 'OPN'}</text>`)) +
+      worse(3, p('M-46 330L236 250l6 36L-40 368Z', STRAW) + p('M-46 200L236 300l-6 36L-52 236Z', STRAW) + row(-20, 62, 4, v => n(`M${v} ${322 - (v + 20) * 0.28}l20-6l8 36l-20 6z`, INK)) + row(-20, 62, 4, v => n(`M${v} ${214 + (v + 20) * 0.35}l20 7l-10 32l-20-7z`, INK))) +
+      l('M110-16V-60q0-14 26-12', 7) + p('M118-60q0-26 18-26t18 26l8 14h-52z', MUSTARD) + c(136, -42, 6, INK));
+    const shelf = (x, y, w, seedText) => {
+      const r = Rules.random(seedText), spaces = Math.floor(w / 62), stock = Math.max(1, spaces - state * 2);
+      return g(`translate(${x} ${y}) rotate(${state > 1 ? 4 : 0})`,
+        row(16, (w - 20) / spaces, spaces, (v, i) => i < stock ? [
+          () => p(`M${v}-60h30v60h-30z`, [MUSTARD, TOMATO, CREAM][i % 3]) + p(`M${v - 3}-72h36v14h-36z`, CREAM),
+          () => p(`M${v}-46h38v46h-38z`, DEEP) + l(`M${v + 8}-30h22`, 5, CREAM),
+          () => p(`M${v + 8}-78h12v20q10 4 10 16v42h-32v-42q0-12 10-16z`, [TEAL, BROWN][i % 2])][Math.floor(r() * 3)]() : '') +
+        p(`M0 0H${w}V16H0Z`, BROWN) + l(`M24 16v22l-16-22M${w - 24} 16v22l16-22`, 6));
+    };
+    const poster = (x, y, turn, fill, art) => g(`translate(${x} ${y}) rotate(${turn})`, p('M0 0H130V170H0Z', fill) + art + c(65, 8, 5, TOMATO, thin));
+    return `<svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="none" stroke="${INK}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">` +
+      n('M0 0H1600V900H0Z', wall) + row(0, 80, 20, v => n(`M${v} 0h40V720h-40z`, stripe)) +
+      n('M0 0H1600V44H0Z', DEEP) + l('M0 44H1600', 6) +
+      n('M0 720H1600V900H0Z', SAND) + row(0, 1, 3, r => row(-40 + (r % 2) * 60, 120, 15, v => (state > 1 && rng() < 0.22) ? n(`M${v} ${720 + r * 60}h60v60h-60z`, SOOT) : n(`M${v} ${720 + r * 60}h60v60h-60z`, state ? BROWN : MUSTARD))) + n('M0 690H1600V720H0Z', DEEP) + l('M0 690H1600M0 720H1600', 6) +
+      // the paper comes off the wall
+      p('M560 44q30 50 4 92q-20 20-40-4q16-44-8-88z', SAND) + worse(1, p('M1030 44h70q10 90-16 150q-30 22-50-4q20-70-4-146z', SAND)) + worse(2, p('M775 420q40-16 70 10q6 130-10 260h-64q20-130 4-270z', SAND) + n('M780 500h56v24h-56zM776 560h30v24h-30zM812 560h24v24h-24z', TOMATO)) +
+      worse(1, p('M640 44h150q-6 40-44 40q-20 34-52 10q-46 4-54-50z', BROWN, 'stroke="none" opacity=".55"')) +
+      window_(600, 150) + door(850, 146) + shelf(590, 540, 210, 'b') +
+      // wider screens see more of the shop
+      window_(220, 150) + shelf(60, 560, 420, 'c') + shelf(1110, 300, 420, 'd') + shelf(1130, 560, 380, 'e') + poster(450, 210, -5, CREAM, l('M26 44h78M26 66h78M26 88h50', 6) + c(65, 128, 20, TOMATO)) + poster(40, 190, 4, TOMATO, l('M30 50h70M30 76h70M30 102h40', 6, CREAM)) +
+      // the lamp
+      g(`rotate(${[2, -7, 16, 24][state]} 800 0)`, l(`M800 0V${[96, 110, 150, 190][state]}`, 5) + g(`translate(800 ${[96, 110, 150, 190][state]})`, state < 2 ? p('M-14 0H14L52 52H-52Z', MUSTARD) + c(0, 58, 14, PAPER) : p('M-9 0H9V16H-9Z', BROWN) + c(0, 30, 15, state > 2 ? SOOT : STRAW))) +
+      // cracks, all of them load-bearing
+      l('M1052 690l-14-60l18-34l-16-52', 5) + worse(1, l('M560 690l16-80l-20-46l24-60l-12-40', 5)) + worse(2, l('M820 44l-10 50l26 30l-14 46l20 30M1040 300l-26 46l20 40l-18 50', 6) + l('M576 44l40 60M576 78q24 0 40 26M592 44q4 34 24 60', 3, CREAM)) +
+      worse(1, p('M612 838l10-86h84l10 86z', MIST) + e(664, 752, 42, 10, TEAL) + l('M664 120v24M664 300v20M664 690v20', 5, MIST)) +
+      worse(2, p('M930 838q0-34 34-36q34 0 46 26l22 10z', SOOT) + c(1008, 822, 3, PAPER, 'stroke="none"') + l('M930 836q-40 6-56-14', 5) + c(968, 802, 9, BLUSH, thin)) +
+      worse(3, p('M520 0L640 0L1010 640L950 676Z', BROWN) + l('M600 60l300 520', 4) + p('M1060 200l60-30l70 26l10 80l-54 50l-80-22z', INK) + p('M420 330l50-20l60 30l-10 70l-70 16z', INK) + l('M1120 690q-10-60 30-80q50-10 60 30q40 0 40 50z', 6) + p('M1110 690q-4-60 36-76q50-10 62 32q40-4 42 44z', SOOT)) +
+      '</g></svg>';
+  }
+
+  // --- the sign ------------------------------------------------------------
+  const lettering = (words, x, y, size, length, fill) =>
+    `<text x="${x}" y="${y}" font-size="${size}"${length ? ` textLength="${length}" lengthAdjust="spacing"` : ''} fill="${fill}" stroke="${INK}" stroke-width="9" paint-order="stroke">${words}</text>`;
+  const sign = () => `<svg viewBox="0 0 400 330" aria-hidden="true"><g fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" font-family="'Terrible Sign','Arial Black',sans-serif">` +
+    l('M52-900V60M344-900V34', 7) + l('M52-900V60M344-900V34', 2.4, MUSTARD) +
+    g('rotate(-4.5 200 150)',
+      p('M8 44L390 40L394 236L4 240Z', MUSTARD) + n('M12 222L390 218V232L9 236Z', BROWN) + l('M20 56H380', 3, STRAW) + dots([[22, 60], [378, 56], [380, 222], [20, 226]], 5, INK) +
+      lettering('TERRIBLE', 26, 124, 80, 348, CREAM) + lettering('GOOD', 32, 218, 96, 256, CREAM) +
+      `<text x="304" y="218" font-size="96" fill="${BROWN}" stroke="none">S</text>` + g('translate(304 218)', `<g class="loose">${lettering('S', 0, 0, 96, 0, TOMATO)}</g>`) + c(315, 152, 5, MIST, thin)) +
+    l('M96 242V268M306 226V262', 6) + g('rotate(2.5 200 285)', p('M58 264H344V312H58Z', PAPER) + `<text x="201" y="297" font-size="26" text-anchor="middle" fill="${INK}" stroke="none">You asked. We tried.</text>`) + '</g></svg>';
+
+  // --- fittings ------------------------------------------------------------
+  const plain = (box, inside, more = '') => `<svg viewBox="${box}" aria-hidden="true" ${more}><g fill="none" stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">${inside}</g></svg>`;
+  const icon = d => `<svg viewBox="0 0 48 48" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const starShape = 'M24 4l6 13l14 2l-10 10l3 14l-13-7l-13 7l3-14l-10-10l14-2z';
+  const icons = {
+    up: icon('M9 31L24 15L39 31'), down: icon('M9 17L24 33L39 17'), remove: icon('M12 12L36 36M36 12L12 36'),
+    on: icon('M8 19h8l11-9v28l-11-9H8zM35 17q5 7 0 14M41 11q9 13 0 26'), off: icon('M8 19h8l11-9v28l-11-9H8zM35 19l9 10M44 19l-9 10'),
+    star: plain('0 0 48 48', p(starShape, MUSTARD, 'stroke-width="4"')), starOff: plain('0 0 48 48', p(starShape, 'none', 'stroke-width="2.6"')),
+    next: plain('0 0 48 48', p('M6 24H40M28 12L41 24L28 36', 'none', 'stroke-width="6.5"'))
+  };
+  const zig = count => Array.from({ length: count }, (_, i) => `L${i * 10 + 5} 2L${i * 10 + 10} 10`).join('');
+  const tornTop = `<svg viewBox="0 0 350 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14V10${zig(35)}V14Z" fill="${PAPER}"/><path d="M0 10${zig(35)}" fill="none" stroke="${INK}" stroke-width="3.5" vector-effect="non-scaling-stroke"/></svg>`;
+  const tape = plain('0 0 92 30', p('M3 4l4 5l-4 5l4 5l-3 7H88l-4-5l4-6l-4-5l4-6z', STRAW, 'stroke-width="3"'));
+  const chains = `<svg aria-hidden="true">${['8', '96%'].map(x => `<line x1="${x}" x2="${x}" y1="0" y2="100%" stroke="${INK}" stroke-width="8"/><line x1="${x}" x2="${x}" y1="0" y2="100%" stroke="${MUSTARD}" stroke-width="3" stroke-dasharray="9 5"/>`).join('')}</svg>`;
+  const clock = plain('0 0 76 78', l('M20 68l-6 8M56 68l6 8', 6) + p('M7 27Q4 11 18 10Q27 9 29 17ZM69 27Q72 11 58 10Q49 9 47 17Z', MUSTARD, 'stroke-width="4"') + l('M38 14V6M33 5h10', 4.5) + c(38, 45, 30, PAPER, 'stroke-width="4.5"') + l('M38 19v3M38 68v3M12 45h3M61 45h3', 3));
+  const bagBack = plain('0 0 200 220', p('M22 58l14-12l14 12l16-12l14 12l16-12l16 12l16-12l16 12l16-12l14 12V120H22Z', BARK));
+  const bagFront = plain('0 0 200 220', p('M22 78l14-12l14 12l16-12l14 12l16-12l16 12l16-12l16 12l16-12l14 12L184 214H16Z', SAND) + n('M160 76l12-8l12 10l4 134h-26z', '#CDB57F') +
+    `<g font-family="'Terrible Sign','Arial Black',sans-serif" fill="${TOMATO}" stroke="none" text-anchor="middle"><text x="92" y="140" font-size="27">TERRIBLE</text><text x="92" y="170" font-size="32">GOODS</text></g>` + l('M46 184h92', 4, TOMATO));
+  const printer = `<svg viewBox="0 0 420 46" preserveAspectRatio="none" aria-hidden="true"><path d="M8 44V16Q8 4 22 4H398Q412 4 412 16V44Z" fill="${SOOT}" stroke="${INK}" stroke-width="5"/><path d="M30 14H390V22H30Z" fill="${INK}"/><path d="M30 34H60M360 34H374" stroke="${MUSTARD}" stroke-width="6"/><path d="M382 34H390" stroke="${TOMATO}" stroke-width="6"/></svg>`;
+  const nothing = plain('0 0 100 100', `<circle cx="50" cy="50" r="36" stroke-dasharray="9 11" stroke-width="4.5"/>` + l('M36 52H64', 5));
+
+  function barWidths(seedText) {
+    const rng = Rules.random(`bars/${seedText}`), out = [];
+    for (let x = 0; x < 0.985;) { const w = 0.006 + rng() * 0.016; out.push([x, Math.min(w, 1 - x)]); x += w + 0.007 + rng() * 0.014; }
+    return out;
+  }
+  const bars = seedText => `<svg viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true">${barWidths(seedText).map(([x, w]) => `<path d="M${f1(x * 1000)} 0h${f1(w * 1000)}V100h${f1(-w * 1000)}z" fill="${INK}"/>`).join('')}</svg>`;
+
+  return { INK, PAPER, TEAL, FACES, item, scene, sign, icons, tornTop, tape, chains, clock, bagBack, bagFront, printer, nothing, barWidths, bars };
 })();
 
 /* ==========================================================================
@@ -1166,7 +1654,7 @@ Views.morning = (state, send) => {
           h('p', { class: 'always' }, 'Never say a name printed on the shelf.')),
         h('div', { class: 'tags' },
           h('div', { class: 'tag cash' }, h('small', null, 'In the till'), h('b', null, minus(w.cash))),
-          h('div', { class: 'tag due' }, h('small', null, 'Rent tonight'), h('b', null, String(rent)))),
+          h('div', { class: 'tag due' }, h('small', null, 'Rent due'), h('b', null, String(rent)))),
         h('div', { class: 'badge' }, h('small', null, 'Today\u2019s Customer'), h('b', null, Machine.customer(state)))),
       counter(h('p', { class: 'tannoy' }, w.morningLine),
         button('Open up', () => send('OPEN_UP')),
@@ -1469,6 +1957,9 @@ const row = (label, value, cls = '') => h('div', { class: `row ${cls}` }, h('spa
 const stars = () => h('div', { class: 'stars', role: 'img', 'aria-label': 'One star out of five' },
   draw(Art.icons.star), [1, 2, 3, 4].map(() => draw(Art.icons.starOff)));
 
+const goods = (label, picture, name, cls = '') =>
+  h('div', { class: `goods ${cls}` }, picture, h('p', null, h('small', null, label), ' ', h('b', null, name)));
+
 // The running order of the receipt. The timing never depends on the result.
 function receiptScript(record, names, number) {
   const t = CONFIG.print, out = [];
@@ -1479,10 +1970,8 @@ function receiptScript(record, names, number) {
   add(t.line * 2, h('p', { class: 'mid' }, 'Served: ', record.customer));
   for (const [i, slot] of record.slots.entries()) {
     const name = id => Rules.itemName(id, names);
-    add(t.wanted + t.pause, h('div', { class: 'goods cut' }, h('small', null, `${i + 1}. Wanted`), art(slot.wanted), h('b', null, name(slot.wanted))));
-    add(t.sold, slot.sold
-      ? h('div', { class: 'goods' }, h('small', null, 'Sold'), art(slot.sold), h('b', null, name(slot.sold)))
-      : h('div', { class: 'goods' }, h('small', null, 'Sold'), draw(Art.nothing, 'art'), h('b', null, 'Nothing')));
+    add(t.wanted + t.pause, goods(`${i + 1}. Wanted`, art(slot.wanted), name(slot.wanted), 'cut'));
+    add(t.sold, slot.sold ? goods('Sold', art(slot.sold), name(slot.sold)) : goods('Sold', draw(Art.nothing, 'art'), 'Nothing'));
     add(t.verdict, h('div', null, h('p', { class: 'quip' }, slot.line),
       slot.sold ? (slot.right ? row('Paid', `+${slot.paid}`) : row('Refund', `\u2212${slot.refund}`)) : row('Paid', '0')));
   }
@@ -1542,11 +2031,12 @@ Views.receipt = (state, send) => {
     node.classList.add('printed');
     say(state.week.outcome === 'closed' ? 'Thank you for your custom.' : 'Please retain for your records. We will not.');
     foot.append(tear);
+    roll.scrollTop = roll.scrollHeight;
   }
   const foot = h('div', { class: 'counter-in' }, plea, print);
   const node = h('section', { class: 'screen s-receipt' },
-    h('div', { class: 'stage' }, intro, roll),
-    h('div', { class: 'counter' }, draw(Art.printer, 'printer'), foot));
+    h('div', { class: 'stage' }, intro, roll, draw(Art.printer, 'printer')),
+    h('div', { class: 'counter' }, foot));
   roll.hidden = true;
   if (state.week.receipt.printed) {
     intro.remove(); print.remove(); roll.hidden = false; node.classList.add('printing');
