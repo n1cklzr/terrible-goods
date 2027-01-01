@@ -36,19 +36,18 @@ h1:focus-visible, h2:focus-visible, .roll:focus-visible { outline: none; box-sha
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 #scene { position: fixed; inset: 0; }
-#app { position: fixed; inset: 0; height: 100dvh; }
+#app { position: fixed; inset: 0; height: 100%; height: 100dvh; }
 .screen { position: relative; height: 100%; display: flex; flex-direction: column; }
-.stage { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: calc(12px + env(safe-area-inset-top)) 16px 12px; }
+.stage { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: calc(12px + env(safe-area-inset-top)) 16px 12px; overflow: hidden auto; }
 .stage > * { flex: none; }
-.scroll { overflow-y: auto; justify-content: flex-start; -webkit-overflow-scrolling: touch; }
-.scroll > :first-child { margin-top: auto; } .scroll > :last-child { margin-bottom: auto; }
+.stage > :first-child { margin-top: auto; } .stage > :last-child { margin-bottom: auto; }
 
 /* The counter: every screen's actions live on it */
 .counter { position: relative; flex: none; background: var(--deep); border-top: 4px solid var(--ink); padding: 32px 16px calc(14px + env(safe-area-inset-bottom)); }
 .counter::before { content: ''; position: absolute; inset: 0 0 auto; height: 18px; background: var(--mustard); border-bottom: 4px solid var(--ink); }
 .counter-in { max-width: 400px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
 .pair { display: flex; gap: 12px; } .pair > * { flex: 1; }
-.tannoy { color: var(--cream); text-align: center; font-size: 17px; line-height: 1.3; text-wrap: balance; }
+.tannoy { overflow-wrap: anywhere; color: var(--cream); text-align: center; font-size: 17px; line-height: 1.3; text-wrap: balance; }
 .small-print { color: var(--cream); font-size: 14px; text-align: center; }
 
 .btn { display: flex; align-items: center; justify-content: center; min-height: 58px; padding: 8px 18px 10px; text-align: center; text-decoration: none; font: 23px/1.1 var(--sign); color: var(--cream); background: var(--tomato); border: 4px solid var(--ink); border-radius: 5px; box-shadow: 0 5px 0 var(--ink); }
@@ -67,6 +66,8 @@ h1:focus-visible, h2:focus-visible, .roll:focus-visible { outline: none; box-sha
 .paper { position: relative; width: min(100%, 400px); background: var(--paper); border: 4px solid var(--ink); padding: 26px 18px 18px; }
 .tape { position: absolute; top: -16px; left: 50%; width: 92px; height: 30px; margin-left: -46px; transform: rotate(-3deg); }
 .strip { background: var(--cream); border: 4px solid var(--ink); padding: 9px 16px 11px; font-size: 18px; text-align: center; max-width: 400px; text-wrap: balance; transform: rotate(-.8deg); }
+.strip.ink { background: var(--ink); color: var(--cream); transform: rotate(.6deg); font: 21px/1.15 var(--sign); }
+.strip b { overflow-wrap: anywhere; }
 .shout { font-size: clamp(34px, 11vw, 46px); text-align: center; max-width: 440px; background: var(--mustard); border: 4px solid var(--ink); padding: 12px 18px 16px; transform: rotate(-1.6deg); overflow-wrap: anywhere; }
 .aside { background: var(--ink); color: var(--cream); padding: 5px 14px 7px; font-size: 16px; }
 .note { min-height: 23px; text-align: center; font-size: 16px; }
@@ -77,9 +78,9 @@ h1:focus-visible, h2:focus-visible, .roll:focus-visible { outline: none; box-sha
 .chains { position: absolute; left: 12%; right: 12%; bottom: 100%; height: 340px; }
 
 /* 1. Title */
-.s-title:not(.helping) .stage { justify-content: flex-end; padding-bottom: 0; gap: 0; }
+.s-title:not(.helping) .stage { overflow: visible; justify-content: flex-end; padding-bottom: 0; gap: 0; }
 .sign { flex: 1; min-height: 0; width: min(100%, 460px); display: flex; align-items: center; }
-.sign-art { width: 100%; height: 100%; }
+.sign-art { width: 100%; height: 100%; } .sign-art svg { overflow: visible; }
 .lineup { display: flex; justify-content: center; align-items: flex-end; width: min(100%, 440px); margin-bottom: -5px; z-index: 1; position: relative; }
 .lineup .art { flex: 0 1 104px; aspect-ratio: 1; margin: 0 -2px; }
 .loose { transform: rotate(17deg); transform-origin: 11px -66px; animation: swing 3.4s ease-in-out infinite; }
@@ -109,8 +110,8 @@ input:disabled { background: var(--sand); opacity: 1; }
 .rule-text { font: clamp(28px, 9vw, 36px)/1.05 var(--sign); margin: 4px 0 10px; text-wrap: balance; }
 .always { font-size: 16px; border-top: 3px solid var(--ink); padding-top: 9px; }
 .tags { display: flex; gap: 14px; width: min(100%, 400px); }
-.tag { flex: 1; display: flex; align-items: baseline; justify-content: space-between; padding: 7px 14px 10px; border: 4px solid var(--ink); background: var(--cream); }
-.tag small { font-size: 15px; } .tag b { font-size: 30px; line-height: 1; }
+.tag { flex: 1; display: flex; align-items: center; gap: 6px; justify-content: space-between; padding: 7px 14px 10px; border: 4px solid var(--ink); background: var(--cream); }
+.tag small { font-size: 15px; line-height: 1.15; } .tag em { display: block; font-style: normal; font-size: 14px; } .tag b { font-size: 30px; line-height: 1; }
 .tag.due { background: var(--tomato); color: var(--cream); transform: rotate(-1deg); }
 .badge { width: min(100%, 400px); border: 4px solid var(--ink); background: var(--tomato); color: var(--cream); text-align: center; border-radius: 12px; overflow: hidden; transform: rotate(-.8deg); }
 .badge small { display: block; font-size: 16px; padding: 4px 0 6px; }
@@ -119,7 +120,7 @@ input:disabled { background: var(--sand); opacity: 1; }
 /* 4. Peek */
 .s-peek .stage { gap: 12px; }
 .s-peek .shout { font-size: clamp(28px, 9vw, 40px); }
-.list { position: relative; width: min(100%, 360px); height: clamp(230px, 44dvh, 330px); flex: 0 1 auto; background: var(--paper); border: 4px solid var(--ink); }
+.list { position: relative; width: min(100%, 360px); height: clamp(230px, 44vh, 330px); height: clamp(230px, 44dvh, 330px); flex: 0 1 auto; background: var(--paper); border: 4px solid var(--ink); }
 .list.folded { display: grid; place-items: center; text-align: center; padding: 16px; background: var(--sand); }
 .list.folded h2 { font-size: 27px; margin-bottom: 10px; } .list.folded p { font-size: 18px; margin-top: 7px; text-wrap: balance; }
 .list ol { height: 100%; display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); counter-reset: n; }
@@ -134,7 +135,7 @@ input:disabled { background: var(--sand); opacity: 1; }
 .hold { min-height: 84px; font-size: 28px; touch-action: none; }
 
 /* 5. Countdown */
-.s-countdown .stage { gap: 28px; }
+.s-countdown .stage { gap: clamp(12px, 3dvh, 28px); }
 .plate { width: min(56vw, 230px); aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; background: var(--tomato); color: var(--cream); border: 6px solid var(--ink); }
 .number { font-size: min(36vw, 150px); line-height: 1; margin-top: -.08em; }
 
@@ -148,7 +149,7 @@ input:disabled { background: var(--sand); opacity: 1; }
 .clock.alarm b { font-size: 36px; }
 @keyframes shake { 0%, 100% { transform: rotate(-7deg) translateX(-2px); } 50% { transform: rotate(7deg) translateX(2px); } }
 .now { flex: 1; text-align: center; line-height: 1.15; } .now strong { font-size: 21px; } .now p { font-size: 16px; text-wrap: balance; }
-.price { position: relative; flex: none; width: 80px; height: 58px; display: grid; place-items: center; background: var(--cream); border: 4px solid var(--ink); border-radius: 4px 20px 20px 4px; transform: rotate(-3deg); }
+.price { position: relative; flex: none; width: 80px; height: 58px; display: grid; place-items: center; background: var(--cream); border: 4px solid var(--ink); border-radius: 4px 20px 20px 4px; transform: rotate(-3deg); transform-origin: 88% 50%; transition: transform .2s; }
 .price::after { content: ''; position: absolute; right: 5px; width: 9px; height: 9px; border-radius: 50%; border: 3px solid var(--ink); background: var(--teal); }
 .price b { font-size: 34px; line-height: 1; margin: -4px 12px 0 0; }
 .shelf { flex: 1; min-height: 0; display: grid; grid-template: repeat(4, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr)); width: 100%; max-width: 620px; margin: 0 auto; background: var(--cream); }
@@ -157,7 +158,6 @@ input:disabled { background: var(--sand); opacity: 1; }
 .cell .art { flex: 1; min-height: 0; width: 100%; max-height: 150px; margin-bottom: -3px; transform-origin: 50% 100%; position: relative; z-index: 1; }
 .cell .plate { position: relative; flex: none; width: 100%; height: 37px; aspect-ratio: auto; border-radius: 0; display: grid; place-items: center; background: var(--mustard); color: var(--ink); border: 0; border-block: 4px solid var(--ink); overflow: hidden; }
 .cell .name { position: relative; font: 15px/.98 var(--sign); padding: 0 4px 2px; overflow-wrap: anywhere; text-wrap: balance; }
-.cell .name.long { font-size: 13px; }
 .cell[aria-pressed=true] .plate { background: var(--ink); color: var(--cream); }
 .cell[aria-pressed=true]::before { content: ''; position: absolute; inset: 4px 5px 41px; border: 4px solid var(--ink); background: var(--straw); }
 .fill { position: absolute; inset: 0; background: var(--tomato); transform: scaleX(0); transform-origin: 0 0; }
@@ -177,20 +177,20 @@ input:disabled { background: var(--sand); opacity: 1; }
 .cover.away .hang { max-width: 340px; } .cover.away p { font-size: 18px; margin-top: 8px; }
 
 /* 7. Receipt */
-.s-receipt .stage { padding-bottom: 0; gap: 0; }
+.s-receipt .stage, .s-ending .stage { padding-bottom: 0; gap: 0; overflow: hidden; }
 .gate { display: flex; flex-direction: column; align-items: center; gap: 18px; margin: auto; }
 .gate .strip { font-size: 20px; }
-.s-receipt.printing .stage { padding-top: 0; }
+.printing .stage, .s-ending .stage { padding-top: 0; }
 .roll { flex: 1; min-height: 0; width: min(100%, 352px); overflow-y: auto; overflow-x: hidden; display: flex; flex-direction: column; scrollbar-width: none; }
 .roll::-webkit-scrollbar { display: none; }
 .roll > * { flex: none; } .roll .spacer { flex: 1 0 max(20px, env(safe-area-inset-top)); }
 .torn { display: block; height: 12px; margin-bottom: -1px; width: 100%; }
-.torn.under { transform: scaleY(-1); margin: -1px 0 0; }
+.torn.under { transform: scaleY(-1); margin: -1px 0 16px; }
 .slip { background: var(--paper); border-inline: 4px solid var(--ink); padding: 10px 16px 16px; font: 600 15px/1.4 var(--mono); }
-.printer { display: none; width: min(100% + 24px, 400px); height: 46px; margin: -14px -12px -4px; position: relative; z-index: 1; }
-.s-receipt.printing .printer { display: block; }
+.printer { display: none; width: min(100% + 24px, 400px); height: 46px; margin: -14px -12px -4px !important; position: relative; z-index: 1; }
+.printing .printer { display: block; }
 .logo { font: 33px/1.1 var(--sign); text-align: center; padding-top: 6px; }
-.mid { text-align: center; overflow-wrap: anywhere; }
+.mid { text-align: center; overflow-wrap: anywhere; text-wrap: balance; }
 .slip hr { border: 0; margin: 12px 0; }
 .cut, .slip hr { border-top: 3px dashed var(--ink); }
 .slip .cut { margin-top: 12px; padding-top: 10px; }
@@ -209,7 +209,7 @@ input:disabled { background: var(--sand); opacity: 1; }
 .closed { text-align: center; } .closed b { display: inline-block; font-size: 46px; line-height: 1; padding: 4px 18px 12px; margin: 10px 0 4px; border: 5px solid var(--ink); background: var(--tomato); color: var(--cream); transform: rotate(-4deg); } .closed .quip { font-size: 22px; }
 
 /* 8. Rename */
-.renamer { text-align: center; } .renamer h1 { font-size: 28px; margin-bottom: 8px; }
+.renamer { text-align: center; overflow-wrap: anywhere; } .renamer p { text-wrap: balance; } .renamer h1 { font-size: 28px; margin-bottom: 8px; }
 .picks { display: flex; justify-content: center; gap: 10px; margin: 12px 0; }
 .pick { flex: 0 1 112px; padding: 6px 4px 9px; background: none; border: 4px dashed var(--sand); display: flex; flex-direction: column; align-items: center; }
 .pick .art { width: 100%; max-width: 92px; aspect-ratio: 1; } .pick b { font-size: 15px; line-height: 1.02; overflow-wrap: anywhere; }
@@ -217,8 +217,7 @@ input:disabled { background: var(--sand); opacity: 1; }
 .relabel { background: var(--mustard); border: 4px solid var(--ink); padding: 6px 10px 12px; margin-bottom: 8px; } .relabel label { display: block; font-size: 16px; margin-bottom: 4px; } .relabel input { text-align: center; }
 
 /* 9. Ending */
-.s-ending .stage { gap: 0; display: block; padding-block: calc(18px + env(safe-area-inset-top)) 18px; }
-.s-ending .slip, .s-ending .torn { width: min(100%, 372px); margin-inline: auto; }
+.s-ending .roll { width: min(100%, 372px); }
 .final { padding-bottom: 14px; }
 .final h2 { font-size: 22px; text-align: center; margin-bottom: 4px; }
 .outcome { font: 32px/1.05 var(--sign); text-align: center; margin: 10px 0 2px; }
@@ -229,7 +228,12 @@ input:disabled { background: var(--sand); opacity: 1; }
 .frame { position: fixed; inset: 0; z-index: 20; background: var(--teal); display: flex; flex-direction: column; }
 .picture { flex: 1; min-height: 0; display: grid; place-items: center; padding: 8px; overflow: hidden; }
 .picture img { max-width: 100%; max-height: 100%; object-fit: contain; min-height: 0; -webkit-touch-callout: default; -webkit-user-select: auto; user-select: auto; }
-.plain-slip { display: block; padding: 0; margin: 8px; } .plain-slip .slip { width: 372px; transform-origin: 0 0; border-block: 4px solid var(--ink); position: relative; }
+.plain-slip .picture { position: relative; } .plain-slip .slip { position: absolute; left: 50%; top: 50%; width: 352px; border-block: 4px solid var(--ink); } .plain-slip .wide { width: 860px; columns: 3; column-gap: 24px; column-rule: 2px dashed var(--ink); }
+.plain-slip .frame-foot { display: flex; align-items: center; gap: 12px; text-align: left; padding-top: 6px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); } .plain-slip .frame-foot p { flex: 1; } .plain-slip .frame-foot .pair { flex: none; width: 104px; margin: 0; }
+.compact { font-size: 12px; line-height: 1.25; padding: 4px 12px 8px; }
+.compact .logo, .compact .outcome, .compact .person { font-size: 21px; margin: 0; padding: 0 0 2px; } .compact h2 { font-size: 15px; margin: 0; } .compact .quip { font-size: 14px; padding: 2px; }
+.compact hr { margin: 5px 0; border-top-width: 2px; } .compact .row.day { margin-top: 2px; } .compact .row.sale { font-size: 11px; line-height: 1.2; } .compact .row i { border-bottom-width: 2px; margin-bottom: 3px; }
+.compact .swap .art { width: 52px; height: 52px; } .compact .swap > :nth-child(2) { width: 20px; height: 20px; } .compact .bars, .compact .logo + .mid { display: none; }
 .frame-foot { flex: none; background: var(--deep); border-top: 4px solid var(--ink); color: var(--cream); padding: 10px 16px calc(14px + env(safe-area-inset-bottom)); text-align: center; font-size: 16px; } .frame-foot .pair { max-width: 400px; margin: 8px auto 0; }
 
 /* Small phones */
@@ -239,6 +243,7 @@ input:disabled { background: var(--sand); opacity: 1; }
   .s-morning .counter-in { gap: 9px; }
   .rule { padding: 15px 14px 9px; } .rule .tape { height: 24px; top: -14px; } .rule h2 { font-size: 15px; } .rule-text { font-size: 28px; margin: 2px 0 7px; } .always { font-size: 15px; padding-top: 6px; }
   .tag { padding: 4px 12px 7px; } .tag b { font-size: 27px; }
+  .renamer h1 { font-size: 23px; } .renamer .pick .art { max-width: 78px; }
   .badge small { padding: 2px 0 4px; } .badge b { font-size: 27px; padding: 5px 10px 9px; }
 }
 /* Phones on their side: the counter moves to the right */
@@ -247,11 +252,9 @@ input:disabled { background: var(--sand); opacity: 1; }
   .counter { width: 290px; border-top: 0; border-left: 4px solid var(--ink); padding: 14px 14px 14px 32px; display: flex; flex-direction: column; justify-content: center; overflow-y: auto; }
   .counter::before { inset: 0 auto 0 0; width: 18px; height: auto; border-bottom: 0; border-right: 4px solid var(--ink); }
   .counter-in { width: 100%; }
-  .stage { padding-inline: 12px; overflow-y: auto; } .stage > :first-child { margin-top: auto; } .stage > :last-child { margin-bottom: auto; }
-  .s-title .stage { overflow: hidden; }
+  .stage { padding-inline: 12px; }
   .lineup .art { flex-basis: 76px; }
-  .s-receipt .stage, .s-countdown .stage { overflow: hidden; }
-  .s-receipt .printer { margin-bottom: 0; }
+  .printer { margin-bottom: 0 !important; }
   .s-countdown .stage { gap: 12px; } .s-countdown .shout { font-size: 30px; } .plate { width: 130px; } .number { font-size: 84px; }
   .s-peek .stage { gap: 7px; } .s-peek .shout { font-size: 24px; padding: 4px 14px 7px; } .list { height: 180px; } .list.folded h2 { font-size: 22px; margin-bottom: 2px; } .list.folded p { font-size: 16px; margin-top: 3px; } .list li .art { height: 54px; }
   .s-shop { display: grid; grid-template: minmax(0, 1fr) auto / 150px minmax(0, 1fr); }
@@ -260,7 +263,7 @@ input:disabled { background: var(--sand); opacity: 1; }
   .shelf { max-width: none; grid-area: 1 / 2 / 3 / 3; grid-template: repeat(3, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr)); }
   .counter.slim { grid-area: 2 / 1; padding: 0 2px 0 10px; border-left: 0; border-right: 4px solid var(--ink); flex-direction: row; } .hint { font-size: 14px; }
   .cover { inset: 0 0 0 150px; margin: 0; max-width: none; border-top: 0; }
-  .cover.thanks { flex-direction: row; } .bubble { font-size: 44px; } .bag { width: 150px; } .cover.away { gap: 18px; }
+  .cover.thanks { flex-direction: row; } .bubble { font-size: 44px; max-width: 290px; } .bag { width: 150px; } .cover.away { gap: 18px; }
 }
 
 /* Arrivals */
@@ -310,6 +313,11 @@ const CONFIG = {
 
   // receipt pacing, in milliseconds after each line
   print: { line: 420, wanted: 700, pause: 1900, sold: 1200, verdict: 1500, sum: 560, review: 1700, rent: 1500 },
+  // the final receipt: the ledger rattles past, then it stops dead before each name
+  finale: {
+    logo: 400, mid: 380, big: 1300, quip: 1600, cut: 60, row: 450, head: 1000, day: 260, sale: 170, swap: 900, person: 1500, bars: 0,
+    heads: { 'Every sale': 450, 'Employee of the Week': 1500, 'Who Bankrupted Us': 2600 }
+  },
 
   // shop interior, chosen by cash
   interiors: [
@@ -792,7 +800,8 @@ const Machine = (() => {
         ...s.week, day, morningLine,
         peek: { used: 0, seen: false, withdrawn: false },
         shop: { elapsed: 0, itemStart: 0, sales: [] },
-        receipt: { printed: false }
+        receipt: { printed: false },
+        filed: false                       // true once the final receipt has printed
       }
     };
   }
@@ -880,11 +889,14 @@ const Machine = (() => {
       const clean = Rules.cleanName(name);
       if (s.screen !== 'rename' || !clean) return s;
       if (!Rules.missedItems(lastRecord(s).slots).includes(item) || Rules.nameTaken(clean, s.names, item)) return s;
-      return nextDay({ ...s, names: { ...s.names, [item]: clean } });
+      const next = nextDay({ ...s, names: { ...s.names, [item]: clean } });
+      const notice = `${Rules.itemName(item, s.names)} is now called ${clean}. Please update your records.`;
+      return next.screen === 'morning' ? { ...next, week: { ...next.week, morningLine: notice } } : next;
     },
     SKIP_RENAME: s => s.screen === 'rename' ? nextDay(s) : s,
 
     // the ending
+    FILED: s => s.screen === 'ending' ? { ...s, week: { ...s.week, filed: true } } : s,
     NEW_WEEK: s => s.screen === 'ending' ? startWeek(s) : s,
 
     // After a refresh: a peek that was started is spent, and a finished shop goes to the receipt.
@@ -915,18 +927,29 @@ const Machine = (() => {
   return { SCREENS, fresh, reduce, valid, today, customer, lastRecord, shopIsOver };
 })();
 
-/* Storage. Private windows and full disks are allowed to say no. */
+/* Storage. Private windows and full disks are allowed to say no. A file opened
+   straight from disk can also be handed an empty cupboard after a refresh, so the
+   tab's own history entry holds a second copy. Each save is numbered and the newest
+   is believed, so an older copy can never give a peek back. */
 const Store = {
   works: true,
+  count: 0,
   load() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(CONFIG.saveKey));
-      return Machine.valid(saved) ? saved : null;
-    } catch (e) { return null; }
+    const key = CONFIG.saveKey;
+    let best = null;
+    for (const read of [() => localStorage.getItem(key), () => history.state[key]]) {
+      try {
+        const { saves = 0, ...saved } = JSON.parse(read());
+        if (Machine.valid(saved) && (!best || saves > this.count)) { best = saved; this.count = saves; }
+      } catch (e) { /* nothing usable in this one */ }
+    }
+    return best;
   },
   save(state) {
-    try { localStorage.setItem(CONFIG.saveKey, JSON.stringify(state)); this.works = true; }
+    const key = CONFIG.saveKey, copy = JSON.stringify({ ...state, saves: ++this.count });
+    try { localStorage.setItem(key, copy); this.works = true; }
     catch (e) { this.works = false; }
+    try { history.replaceState({ [key]: copy }, ''); } catch (e) { /* the first copy will do */ }
   }
 };
 
@@ -1406,6 +1429,7 @@ const Art = (() => {
    exactly the same noise. The trombone is only ever heard at a closing.
    ========================================================================== */
 const Sound = (() => {
+  const LOUD = 1.8;      // it has to be heard over a family
   let ctx = null, out = null, noise = null, muted = false, beat = 0;
 
   function start() {
@@ -1415,8 +1439,10 @@ const Sound = (() => {
     try {
       ctx = new Context();
       out = ctx.createGain();
-      out.gain.value = muted ? 0 : 0.8;
-      out.connect(ctx.destination);
+      out.gain.value = muted ? 0 : LOUD;
+      const soft = ctx.createWaveShaper();           // rounds off the peaks when sounds overlap
+      soft.curve = Float32Array.from({ length: 1025 }, (_, i) => Math.tanh((i - 512) / 340));
+      out.connect(soft).connect(ctx.destination);
       noise = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
       const data = noise.getChannelData(0), rng = Rules.random('static');
       for (let i = 0; i < data.length; i++) data[i] = rng() * 2 - 1;
@@ -1427,7 +1453,7 @@ const Sound = (() => {
   function sleep() { if (ctx && ctx.state === 'running') ctx.suspend().catch(() => {}); }
   function mute(value) {
     muted = value;
-    if (ctx) out.gain.setTargetAtTime(muted ? 0 : 0.8, ctx.currentTime, 0.01);
+    if (ctx) out.gain.setTargetAtTime(muted ? 0 : LOUD, ctx.currentTime, 0.01);
   }
   const ready = () => ctx && !muted && ctx.state === 'running';
 
@@ -1461,8 +1487,8 @@ const Sound = (() => {
     },
     printer(jerks = 3) {
       for (let i = 0; i < jerks; i++) {
-        hiss(i * 0.085, 0.06, 0.32, 2600, 2.2); hiss(i * 0.085 + 0.02, 0.05, 0.2, 1200, 3);
-        tone(i * 0.085, 118 + i * 5, 0.06, 0.1, 'sawtooth');
+        hiss(i * 0.085, 0.06, 0.7, 2600, 1.6); hiss(i * 0.085 + 0.02, 0.05, 0.5, 1200, 2);
+        tone(i * 0.085, 118 + i * 5, 0.06, 0.16, 'sawtooth');
       }
     },
     tick(loud) {
@@ -1560,11 +1586,11 @@ Views.title = (state, send) => {
            button('Start a new week', () => send('PLAY'), 'plain')]
         : button('Play', () => send('PLAY'), 'big'),
       h('div', { class: 'pair' }, button('How to play', () => { helping = true; paint(); }, 'plain small'), muteButton()),
-      Store.works ? null : h('p', { class: 'small-print' }, 'This browser will not let us keep records. Please do not refresh.'))
+      Store.works ? null : h('p', { class: 'small-print' }, 'This browser will not let us keep records. Please do not close the page.'))
   ];
   const step = (id, title, text) => h('li', null, art(id), h('div', null, h('strong', null, title), h('p', null, text)));
   const help = () => [
-    h('div', { class: 'stage scroll' }, paper('help',
+    h('div', { class: 'stage' }, paper('help',
       heading('How to be served'),
       h('ol', null,
         step('dummy', 'One Customer, one crew', 'A different Customer each day. Everyone else runs the shop, with the phone in the middle.'),
@@ -1633,7 +1659,7 @@ Views.crew = (state, send) => {
   paint();
   return {
     node: h('section', { class: 'screen s-crew' },
-      h('div', { class: 'stage scroll' }, paper('rota', heading('Who is working?'), rows, form, note)),
+      h('div', { class: 'stage' }, paper('rota', heading('Who is working?'), rows, form, note)),
       counter(go, button('Back', () => send('LEAVE'), 'plain small'))),
     update(next) { state = next; paint(); }
   };
@@ -1654,7 +1680,7 @@ Views.morning = (state, send) => {
           h('p', { class: 'always' }, 'Never say a name printed on the shelf.')),
         h('div', { class: 'tags' },
           h('div', { class: 'tag cash' }, h('small', null, 'In the till'), h('b', null, minus(w.cash))),
-          h('div', { class: 'tag due' }, h('small', null, 'Rent due'), h('b', null, String(rent)))),
+          h('div', { class: 'tag due' }, h('small', null, 'Rent due', h('em', null, w.cash < rent ? `${rent - w.cash} to find` : 'covered')), h('b', null, String(rent)))),
         h('div', { class: 'badge' }, h('small', null, 'Today\u2019s Customer'), h('b', null, Machine.customer(state)))),
       counter(h('p', { class: 'tannoy' }, w.morningLine),
         button('Open up', () => send('OPEN_UP')),
@@ -1754,7 +1780,8 @@ Views.countdown = (state, send) => {
       h('div', { class: 'stage' },
         heading('Phone in the middle.', 'shout'),
         h('div', { class: 'plate' }, number),
-        h('p', { class: 'strip' }, RULES[Machine.today(state).rule].text))),
+        h('p', { class: 'strip' }, h('b', null, Machine.customer(state)), ' describes. Everyone else sells.'),
+        h('p', { class: 'strip ink' }, RULES[Machine.today(state).rule].text))),
     tick(now) {
       const n = CONFIG.countdownFrom - Math.floor((now - startedAt) / CONFIG.countdownStepMs);
       if (n < 1) { Sound.bell(); send('COUNTDOWN_DONE'); return; }
@@ -1861,9 +1888,21 @@ Views.shop = (state, send, arrival) => {
       clockBox.classList.toggle('alarm', s <= CONFIG.alarmMs / 1000 && s > 0);
     }
     if (p !== lastPrice) {
+      if (lastPrice !== null && anchor !== null && !calm()) price.animate([{ transform: 'translateY(-9px)' }, { transform: 'none' }], { duration: 170, easing: 'ease-in' });
       lastPrice = p;
       price.textContent = p;
+      priceBox.style.transform = `rotate(${-3 - (CONFIG.priceStart - p) * 0.6}deg)`;     // the tag sags as the price does
       priceBox.setAttribute('aria-label', `Price ${p}`);
+    }
+  }
+  // A 20 character name still has to fit on a shelf label.
+  function fit() {
+    for (const { node } of cells) {
+      const plate = node.querySelector('.plate'), name = node.querySelector('.name');
+      for (let size = 15; size >= 8; size--) {
+        name.style.fontSize = `${size}px`;
+        if (name.offsetHeight <= plate.clientHeight) break;
+      }
     }
   }
   const go = () => { anchor = performance.now(); };
@@ -1879,7 +1918,7 @@ Views.shop = (state, send, arrival) => {
     // The same words, the same bag, the same noise, whatever was sold.
     const thing = art(id, 'falling'), bag = h('div', { class: 'bag' }, draw(Art.bagBack, 'bag-back'), thing, draw(Art.bagFront, 'bag-front'));
     cover.className = 'cover thanks';
-    cover.replaceChildren(h('p', { class: 'bubble', role: 'status' }, 'Lovely, thank you'), bag);
+    cover.replaceChildren(h('p', { class: 'bubble', role: 'status' }, 'Lovely, thank\u00a0you'), bag);
     cover.hidden = false;
     chosen = null;
     for (const c of cells) c.node.setAttribute('aria-pressed', 'false');
@@ -1897,7 +1936,7 @@ Views.shop = (state, send, arrival) => {
     thanks = null;
     cover.hidden = true;
     cover.replaceChildren();
-    if (send('SHUTTERS')) return;
+    if (send('SHUTTERS')) { Sound.bell(); return; }      // the Customer leaves
     lastPrice = lastSecond = null;
     paint(); dials(base); go();
   }
@@ -1920,6 +1959,7 @@ Views.shop = (state, send, arrival) => {
       shelf,
       h('div', { class: 'counter slim' }, hint, muteButton),
       cover),
+    mounted() { fit(); if (document.fonts) document.fonts.ready.then(fit); window.addEventListener('resize', fit); },
     update(next) { const sales = state.week.shop.sales.length; state = next; if (next.week.shop.sales.length === sales) paint(); },
     tick(now) {
       if (thanks) { if (now - thanks.since >= CONFIG.thanksMs) next(); return; }
@@ -1934,6 +1974,7 @@ Views.shop = (state, send, arrival) => {
         letGo(); stop(); dials(base);
         send('CLOCK', { at: CONFIG.shopMs });
         send('SHUTTERS');
+        Sound.bell();
         return;
       }
       dials(at);
@@ -1945,6 +1986,7 @@ Views.shop = (state, send, arrival) => {
       sheet();
     },
     leave() {
+      window.removeEventListener('resize', fit);
       window.removeEventListener('pointermove', moved);
       window.removeEventListener('pointerup', lifted);
       window.removeEventListener('pointercancel', lifted);
@@ -1961,7 +2003,7 @@ const goods = (label, picture, name, cls = '') =>
   h('div', { class: `goods ${cls}` }, picture, h('p', null, h('small', null, label), ' ', h('b', null, name)));
 
 // The running order of the receipt. The timing never depends on the result.
-function receiptScript(record, names, number) {
+function receiptScript(record, names, number, closing) {
   const t = CONFIG.print, out = [];
   const add = (wait, node, extra) => out.push({ wait, node, ...extra });
   add(t.line, h('div', { class: 'logo' }, 'Terrible Goods'));
@@ -1986,77 +2028,72 @@ function receiptScript(record, names, number) {
     add(t.line, h('p', { class: 'quip end' }, record.rentLine));
   } else {
     add(t.sum * 2, row('Short by', String(record.short), 'total'));
-    add(t.line, h('div', { class: 'closed' }, h('b', null, 'Closed'), h('p', { class: 'quip' }, record.rentLine)), { closing: true });
+    add(t.line, h('div', { class: 'closed' }, h('b', null, 'Closed'), h('p', { class: 'quip' }, record.rentLine)), { then: closing });
   }
   return out;
 }
 
-Views.receipt = (state, send) => {
-  const record = Machine.lastRecord(state);
-  const script = receiptScript(record, state.names, state.week.number);
-  const slip = h('div', { class: 'slip', 'aria-live': 'polite' });
-  const roll = h('div', { class: 'roll', tabindex: '-1' }, h('div', { class: 'spacer' }), draw(Art.tornTop, 'torn'), slip);
-  const sold = record.slots.filter(s => s.sold).length;
-  const print = button('Print the receipt', begin);
-  const tear = button(Rules.missedItems(record.slots).length || !state.week.outcome ? 'Tear it off' : 'And the week?', () => send('TEAR_OFF'));
-  const plea = h('p', { class: 'tannoy', hidden: true });
-  const say = text => { plea.textContent = text; plea.hidden = false; };
-  let at = 0, due = null, rest = 0;
-
-  const intro = h('div', { class: 'gate' },
-    heading(sold === 3 ? 'Three items sold.' : 'The minute is up.', 'shout'),
-    h('p', { class: 'strip' }, h('b', null, record.customer), ', read it aloud. Everyone else, stand by your work.'));
-  function begin() {
-    intro.remove(); print.remove();
-    say('Printing. Please do not help it.');
-    node.classList.add('printing');
-    roll.hidden = false;
-    due = performance.now() + 300;
-    roll.focus({ preventScroll: true });
-  }
-  function feed(line, quiet) {
+// The till printer: feeds a script of { node, wait } out one line at a time, in jerks.
+function tillPrinter(slip, script, done) {
+  const torn = draw(Art.tornTop, 'torn');
+  const roll = h('div', { class: 'roll', tabindex: '-1' }, h('div', { class: 'spacer' }), torn, slip);
+  let at = 0, due = null, rest = null;
+  const bottom = () => { roll.scrollTop = roll.scrollHeight; };
+  function feed(line) {
     slip.append(line.node);
-    roll.scrollTop = roll.scrollHeight;
-    if (quiet) return;
-    const tall = line.node.offsetHeight, jerks = Math.max(2, Math.min(5, Math.round(tall / 24)));
+    bottom();
+    const tall = line.node.offsetHeight, jerks = Math.max(1, Math.min(5, Math.round(tall / 24)));
     Sound.printer(jerks);
-    if (!calm()) for (const part of [slip, roll.querySelector('.torn')]) {
+    if (!calm()) for (const part of [slip, torn]) {
       part.animate([{ transform: `translateY(${tall}px)` }, { transform: 'none' }], { duration: jerks * 85, easing: `steps(${jerks}, end)` });
     }
-    if (line.closing) { Shop.paint(true); Sound.trombone(); }
+    if (line.then) line.then();
   }
-  function finish(quiet) {
-    due = null;
-    if (!quiet) send('PRINTED');
-    node.classList.add('printed');
-    say(state.week.outcome === 'closed' ? 'Thank you for your custom.' : 'Please retain for your records. We will not.');
-    foot.append(tear);
-    roll.scrollTop = roll.scrollHeight;
-  }
-  const foot = h('div', { class: 'counter-in' }, plea, print);
-  const node = h('section', { class: 'screen s-receipt' },
-    h('div', { class: 'stage' }, intro, roll, draw(Art.printer, 'printer')),
-    h('div', { class: 'counter' }, foot));
-  roll.hidden = true;
-  if (state.week.receipt.printed) {
-    intro.remove(); print.remove(); roll.hidden = false; node.classList.add('printing');
-    for (const line of script) slip.append(line.node);
-    finish(true);
-  }
-
   return {
-    node,
-    mounted() { roll.scrollTop = roll.scrollHeight; },
-    update(next) { state = next; },
+    roll, bottom,
+    start() { due = performance.now() + 300; },
+    fill() { for (const line of script) slip.append(line.node); },
     tick(now) {
       if (due === null || now < due) return;
       const line = script[at++];
+      due = at < script.length ? now + line.wait : null;
       feed(line);
-      if (at === script.length) finish(); else due = now + line.wait;
+      if (due === null) { done(); bottom(); }
     },
     hide() { if (due !== null) { rest = Math.max(0, due - performance.now()); due = null; } },
-    show() { if (!state.week.receipt.printed && at && at < script.length) due = performance.now() + rest; }
+    show() { if (rest !== null) { due = performance.now() + rest; rest = null; } }
   };
+}
+
+Views.receipt = (state, send) => {
+  const record = Machine.lastRecord(state), sold = record.slots.filter(s => s.sold).length;
+  const closing = () => { Shop.paint(true); Sound.trombone(); };
+  const printer = tillPrinter(h('div', { class: 'slip', 'aria-live': 'polite' }), receiptScript(record, state.names, state.week.number, closing), () => finish());
+  const plea = h('p', { class: 'tannoy' });
+  const tear = button('Tear it off', () => send('TEAR_OFF'));
+  const foot = h('div', { class: 'counter-in' }, button('Print the receipt', begin));
+  const stage = h('div', { class: 'stage' }, h('div', { class: 'gate' },
+    heading(sold === 3 ? 'Three items sold.' : 'The minute is up.', 'shout'),
+    h('p', { class: 'strip' }, h('b', null, record.customer), ', read it aloud. Everyone else, stand by your work.')));
+  const node = h('section', { class: 'screen s-receipt' }, stage, h('div', { class: 'counter' }, foot));
+  function load() {
+    node.classList.add('printing');
+    stage.replaceChildren(h('h1', { class: 'sr' }, 'The receipt'), printer.roll, draw(Art.printer, 'printer'));
+  }
+  function begin() {
+    load();
+    plea.textContent = 'Printing. Please do not help it.';
+    foot.replaceChildren(plea);
+    printer.start();
+    printer.roll.focus({ preventScroll: true });
+  }
+  function finish(quiet) {
+    if (!quiet) send('PRINTED');
+    plea.textContent = state.week.outcome === 'closed' ? 'Thank you for your custom.' : 'Please retain for your records. We will not.';
+    foot.replaceChildren(plea, tear);
+  }
+  if (state.week.receipt.printed) { load(); printer.fill(); finish(true); }
+  return { node, mounted: printer.bottom, update(next) { state = next; }, tick: printer.tick, hide: printer.hide, show: printer.show };
 };
 
 /* --- 8. Rename ----------------------------------------------------------- */
@@ -2087,12 +2124,12 @@ Views.rename = (state, send) => {
   paint();
   return {
     node: h('section', { class: 'screen s-rename' },
-      h('div', { class: 'stage scroll' }, paper('renamer',
+      h('div', { class: 'stage' }, paper('renamer',
         heading(missed.length > 1 ? 'The ones that got away' : 'The one that got away'),
-        h('p', null, h('b', null, record.customer), ' may give one of them a better name. The shelf will use it forever.'),
+        h('p', null, h('b', null, record.customer), missed.length > 1 ? ' may give one of them a better name.' : ' may give it a better name.', ' It goes back on the shelf next week.'),
         h('div', { class: 'picks' }, choices),
         h('form', { onsubmit: e => { e.preventDefault(); submit(); } }, label), note)),
-      counter(save, button('Leave them as they are', () => send('SKIP_RENAME'), 'plain small')))
+      counter(save, button(missed.length > 1 ? 'Leave them as they are' : 'Leave it as it is', () => send('SKIP_RENAME'), 'plain small')))
   };
 };
 
@@ -2129,24 +2166,30 @@ function endingRows(state) {
   rows.push(['cut'], ['mid', 'Please keep this receipt. We have not.'], ['bars']);
   return rows;
 }
-function endingSlip(state) {
+function endingScript(state) {
   const make = {
     logo: a => h('div', { class: 'logo' }, a), mid: a => h('p', { class: 'mid' }, a), big: a => h('p', { class: 'outcome' }, a),
     quip: a => h('p', { class: 'quip' }, a), cut: () => h('hr'), row: (a, b) => row(a, b), head: a => h('h2', null, a),
     day: (a, b) => row(a, b, 'day'), sale: (a, b) => row(a, b, 'sale'), person: a => h('p', { class: 'person' }, a),
     swap: (a, b) => h('div', { class: 'swap' }, art(a), draw(Art.icons.next), art(b)), bars: () => draw(Art.bars(state.seed + state.run), 'bars')
   };
-  return h('div', { class: 'slip final' }, endingRows(state).map(([kind, a, b]) => make[kind](a, b)));
+  const t = CONFIG.finale;
+  return endingRows(state).map(([kind, a, b]) => ({ node: make[kind](a, b), wait: (kind === 'head' && t.heads[a]) || t[kind] }));
 }
 
 Views.ending = (state, send) => {
-  const closed = state.week.outcome === 'closed';
-  const holder = h('div', { class: 'stage scroll' },
-    h('h1', { class: 'sr', tabindex: '-1' }, 'The final receipt'),
-    draw(Art.tornTop, 'torn'), endingSlip(state), draw(Art.tornTop, 'torn under'));
-  const node = h('section', { class: 'screen s-ending' }, holder,
-    counter(button('Save the receipt', show),
-      h('div', { class: 'pair' }, button('New week', () => send('NEW_WEEK'), 'plain small'), button('Title', () => send('LEAVE'), 'plain small'))));
+  const printer = tillPrinter(h('div', { class: 'slip final', 'aria-live': 'polite' }), endingScript(state), () => finish());
+  const holder = h('div', { class: 'stage' }, h('h1', { class: 'sr', tabindex: '-1' }, 'The final receipt'), printer.roll, draw(Art.printer, 'printer'));
+  const foot = h('div', { class: 'counter-in' }, h('p', { class: 'tannoy' }, 'Adding it all up.'));
+  const node = h('section', { class: 'screen s-ending printing' }, holder, h('div', { class: 'counter' }, foot));
+  function finish(quiet) {
+    if (!quiet) send('FILED');
+    node.classList.remove('printing');
+    printer.roll.append(draw(Art.tornTop, 'torn under'));
+    foot.replaceChildren(button('Save the receipt', show),
+      h('div', { class: 'pair' }, button('New week', () => send('NEW_WEEK'), 'plain small'), button('Title', () => send('LEAVE'), 'plain small')));
+  }
+  if (state.week.filed) { printer.fill(); finish(true); } else printer.start();
   let frame = null, url = null, opener = null;
 
   async function show() {
@@ -2182,12 +2225,13 @@ Views.ending = (state, send) => {
   }
   // If the picture cannot be made, show the whole receipt shrunk to one clean screen.
   function fallback(body, words) {
-    const slip = endingSlip(state);
-    body.replaceChildren(slip);
-    body.classList.add('plain-slip');
-    const fit = Math.min(1, body.clientHeight / slip.offsetHeight, body.clientWidth / slip.offsetWidth);
-    slip.style.transform = `scale(${fit})`;
+    const slip = h('div', { class: 'slip final compact' }, endingScript(state).map(line => line.node));
     words.textContent = 'The camera is out of film. Please take a screenshot.';
+    frame.classList.add('plain-slip');
+    slip.classList.toggle('wide', body.clientWidth > body.clientHeight * 1.3);
+    body.replaceChildren(slip);
+    const fit = Math.min(1, (body.clientHeight - 12) / slip.offsetHeight, (body.clientWidth - 8) / slip.offsetWidth);
+    slip.style.transform = `translate(-50%, -50%) scale(${fit})`;
   }
   function hide() {
     if (!frame) return;
@@ -2195,7 +2239,10 @@ Views.ending = (state, send) => {
     if (url) { URL.revokeObjectURL(url); url = null; }
     if (opener) opener.focus({ preventScroll: true });
   }
-  return { node, key(e) { if (e.key === 'Escape') hide(); }, leave: hide, closed };
+  return {
+    node, key(e) { if (e.key === 'Escape') hide(); }, leave: hide,
+    update(next) { state = next; }, tick: printer.tick, hide: printer.hide, show: printer.show
+  };
 };
 
 /* Typing limit: 20 characters as a person would count them, so emoji are never cut in half. */
@@ -2286,7 +2333,12 @@ const Picture = (() => {
       } else {
         const [font, lead, align] = STYLE[kind];
         ctx.font = font; ctx.textAlign = align;
-        const lines = wrap(ctx, a, inner);
+        let lines = wrap(ctx, a, inner);
+        for (let w = inner - 12; lines.length > 1 && w > inner / 2; w -= 12) {     // even lines, no orphans
+          const tighter = wrap(ctx, a, w);
+          if (tighter.length > lines.length) break;
+          lines = tighter;
+        }
         if (paint) lines.forEach((l, i) => ctx.fillText(l, WIDTH / 2, y + lead * (i + 0.5)));
         y += lead * lines.length + (kind === 'quip' ? 4 : 0);
       }
